@@ -256,7 +256,7 @@ export const services: Service[] = [
     slug: 'ai-powered-solutions',
     title: 'AI-Powered Solutions',
     icon: 'brain',
-    summary: 'Enhance customer engagement with intelligent, automated responses.',
+    summary: 'Reduce repetitive business tasks through intelligent automation.',
     overview: [
       'We help businesses apply AI where it genuinely saves time or improves the customer experience, starting with the conversations and workflows your team repeats every day.',
       'We scope narrowly, prototype quickly and check the results with you before anything is scaled, so you only invest in what works for your customers.',
@@ -287,7 +287,7 @@ export const services: Service[] = [
     slug: 'web-app-development',
     title: 'Web & App Development',
     icon: 'code',
-    summary: 'Developing responsive websites and mobile apps that are fast, reliable, and user-friendly.',
+    summary: 'Turn your website into a tool for attracting and converting customers, and take your business closer to them with a dedicated mobile experience.',
     overview: [
       'From marketing websites to web platforms and mobile apps, we build products that load quickly, work on every screen and are simple for your customers to use.',
       'We build with maintainability in mind: clean code, sensible architecture and documentation, so your product can keep growing after launch.',
@@ -312,7 +312,7 @@ export const services: Service[] = [
     slug: 'ui-ux-design',
     title: 'UI/UX Design',
     icon: 'layout',
-    summary: 'Designing intuitive and scalable user experiences that support efficiency, accuracy, and user satisfaction.',
+    summary: 'Make your digital product easier to use and more effective.',
     overview: [
       'Good design makes a product easy to understand and hard to get wrong. We map how your users think, then design flows and interfaces that support them.',
       'Our design work is built to scale: a consistent system of components and patterns that your product team can extend.',
@@ -337,7 +337,7 @@ export const services: Service[] = [
     slug: 'software-development',
     title: 'Software Development',
     icon: 'cpu',
-    summary: 'Building robust software applications optimized for performance, security, and seamless user experience.',
+    summary: 'Replace disconnected manual processes with software built around your operations.',
     overview: [
       'We build custom software for the problems off-the-shelf tools do not solve: internal platforms, SaaS products, payment and access systems.',
       'Security, reliability and performance are designed in from the first sprint, not added at the end.',
@@ -362,7 +362,7 @@ export const services: Service[] = [
     slug: 'branding-design',
     title: 'Branding & Design',
     icon: 'palette',
-    summary: 'Building memorable identities with stunning visuals and cohesive brand strategies.',
+    summary: 'Become the brand your customers recognise, remember and choose.',
     overview: [
       'Your brand is how people recognise and remember you. We shape identities that are distinctive, consistent and easy to apply across every channel.',
       'We start with your story and audience, then translate them into visuals and guidelines your whole team can use.',
@@ -388,7 +388,7 @@ export const services: Service[] = [
     title: 'Project Management',
     icon: 'clipboard',
     // FIX (section 6): the original said "we offer 24/7 support", which contradicted the 9am–5pm office hours.
-    summary: "Let's manage your websites & mobile apps projects, we offer priority 24/7 support for retained clients.",
+    summary: 'Stay focused on your business while one accountable team keeps your project on track, before and after launch.',
     overview: [
       'Launching is only the start. We manage your website and app projects before and after go-live, keeping scope, timelines and quality on track.',
       'You get one accountable point of contact, regular updates and a clear plan for what happens next.',
@@ -413,7 +413,7 @@ export const services: Service[] = [
     slug: 'ecommerce-solutions',
     title: 'eCommerce Solutions',
     icon: 'cart',
-    summary: 'Empowering businesses to sell online with custom-built platforms and optimized shopping experiences.',
+    summary: 'Turn visitors into buyers with a store that makes browsing, ordering and paying effortless.',
     overview: [
       'We build online stores that make it easy to browse, trust and buy, with checkout and payment flows designed for the way your customers actually pay.',
       'From a first storefront to a custom marketplace, we focus on speed, clear product journeys and tools that make running the store simple.',
@@ -438,7 +438,7 @@ export const services: Service[] = [
     slug: 'marketing-digital',
     title: 'Marketing & Digital',
     icon: 'megaphone',
-    summary: 'Crafting impactful campaigns to connect with your audience and grow your brand online and offline.',
+    summary: 'Put your business in front of the right customers and turn attention into sales.',
     overview: [
       'Great products still need to be found. We plan and run campaigns that connect your brand with the right audience, online and offline.',
       'Our work is measurable: we agree what success looks like, track it, and adjust based on what the data shows.',
@@ -458,6 +458,25 @@ export const services: Service[] = [
       { question: 'Do you manage ad spend?', answer: 'We can plan and manage campaigns for you. Ad spend itself is paid directly to the platforms so you keep full visibility.' },
       { question: 'How soon will we see results?', answer: 'Paid campaigns can show early signals within weeks; SEO and brand building take longer. We will set realistic expectations in your plan.' },
     ],
+  },
+]
+
+/* ------------------------------------------------------------------ *
+ * Solution areas (verbatim client copy, 2026-12-14): what you can bring
+ * us, grouped the way clients ask for it. Shown on the services page.
+ * ------------------------------------------------------------------ */
+export const solutionAreas: { title: string; items: string[] }[] = [
+  {
+    title: 'Digital Presence & Experience',
+    items: ['Business websites', 'Web applications', 'UI/UX design', 'Website redesigns'],
+  },
+  {
+    title: 'Business Software & Digital Products',
+    items: ['Custom software', 'Mobile applications', 'Business management systems', 'Digital product development'],
+  },
+  {
+    title: 'AI & Business Automation',
+    items: ['Workflow automation', 'AI-powered business solutions', 'Process optimisation', 'Business system integrations'],
   },
 ]
 

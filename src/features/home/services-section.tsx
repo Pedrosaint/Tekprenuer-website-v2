@@ -8,14 +8,14 @@ import { Section } from '../../components/ui/section'
 
 /** The eight services in bento order (the numbers follow the visual order: the featured card reads 01). */
 const cards: { slug: string; icon: IconKey; title: string; text: string }[] = [
-  { slug: 'web-app-development', icon: 'code', title: 'Web & App Development', text: 'Responsive websites and mobile apps that are fast, reliable and easy to use.' },
-  { slug: 'ai-powered-solutions', icon: 'brain', title: 'AI-Powered Solutions', text: 'Chatbots and automations that answer customers instantly.' },
-  { slug: 'ui-ux-design', icon: 'layout', title: 'UI/UX Design', text: 'Interfaces users understand on first use.' },
-  { slug: 'software-development', icon: 'cpu', title: 'Software Development', text: 'Secure software built for performance.' },
-  { slug: 'branding-design', icon: 'palette', title: 'Branding & Design', text: 'A name, look and voice people remember.' },
-  { slug: 'project-management', icon: 'clipboard', title: 'Project Management', text: 'One point of contact from kickoff to launch.' },
-  { slug: 'ecommerce-solutions', icon: 'cart', title: 'eCommerce Solutions', text: 'Online stores set up to take orders and payments.' },
-  { slug: 'marketing-digital', icon: 'megaphone', title: 'Marketing & Digital', text: 'Campaigns that bring customers in.' },
+  { slug: 'web-app-development', icon: 'code', title: 'Web & App Development', text: 'Turn your website and app into tools for attracting and converting customers.' },
+  { slug: 'ai-powered-solutions', icon: 'brain', title: 'AI-Powered Solutions', text: 'Reduce repetitive business tasks through intelligent automation.' },
+  { slug: 'ui-ux-design', icon: 'layout', title: 'UI/UX Design', text: 'Make your product easier to use and more effective.' },
+  { slug: 'software-development', icon: 'cpu', title: 'Software Development', text: 'Replace manual processes with software built around your operations.' },
+  { slug: 'branding-design', icon: 'palette', title: 'Branding & Design', text: 'Become the brand people recognise and choose.' },
+  { slug: 'project-management', icon: 'clipboard', title: 'Project Management', text: 'Stay focused on your business; we keep your project on track.' },
+  { slug: 'ecommerce-solutions', icon: 'cart', title: 'eCommerce Solutions', text: 'Turn visitors into buyers with effortless ordering and payment.' },
+  { slug: 'marketing-digital', icon: 'megaphone', title: 'Marketing & Digital', text: 'Reach the right customers and turn attention into sales.' },
 ]
 
 const number = (slug: string) => String(cards.findIndex((card) => card.slug === slug) + 1).padStart(2, '0')

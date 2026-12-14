@@ -662,7 +662,7 @@ export const comparison = {
     { pain: 'Design, development and growth are split across different people.', answer: 'One team takes you from design to launch and growth, with one point of contact.' },
     { pain: 'Technical jargon and unclear scope.', answer: 'Plain-language scoping, written milestones and regular demos.' },
     { pain: 'The project goes quiet after launch.', answer: 'Project management continues after launch, with priority 24/7 support for retained clients.' },
-    { pain: 'One-size-fits-all packages.', answer: 'Starter, Growth or Custom engagements shaped around your stage and goals.' },
+    // The "one-size-fits-all packages" row was dropped with the pricing pages: the site no longer names packages.
   ],
 }
 

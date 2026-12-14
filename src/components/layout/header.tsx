@@ -66,7 +66,10 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <ThemeToggle />
+          {/* Below xl the toggle lives in the mobile drawer instead, keeping the header bar uncluttered. */}
+          <div className="hidden xl:block">
+            <ThemeToggle />
+          </div>
           <div className="hidden xl:block">
             <Button to="/contact#brief" size="sm">
               Start a project today

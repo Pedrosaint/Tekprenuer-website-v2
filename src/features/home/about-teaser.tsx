@@ -23,10 +23,10 @@ export function AboutTeaser() {
             <span className="mt-2 block font-serif italic text-brand">we are.</span>
           </h2>
           <p className="font-display text-xl font-semibold text-ink sm:text-2xl">
-            The product team founders launch with.
+            The product team businesses launch with.
           </p>
           <p className="text-lead text-ink-muted">
-            Tekprenuers partners with founders and growing businesses to design and build scalable digital products
+            Tekprenuers partners with businesses and entrepreneurs to design and build scalable digital products
             that drive real growth.
           </p>
           <Link

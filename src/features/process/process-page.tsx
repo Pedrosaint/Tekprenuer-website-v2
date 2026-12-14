@@ -15,9 +15,9 @@ import { cn } from '../../lib/cn'
 
 /** Short duration labels for the hero timeline; the full wording lives in `process[].timeline`. */
 const durations: Record<string, string> = {
-  design: '1–3 weeks',
-  development: '3–10 weeks',
-  launch: '1–2 weeks',
+  design: '3–7 days',
+  development: '2–6 weeks',
+  launch: '2–5 days',
   growth: 'Ongoing, monthly',
 }
 
@@ -66,8 +66,8 @@ export function Component() {
                 No guesswork. <span className="font-serif font-normal text-brand italic">Just four clear phases.</span>
               </Heading>
               <p className="text-lead mt-5 max-w-xl text-ink-muted">
-                What happens in each phase, what you get and how long it typically takes. Most projects go from idea to
-                launch in 5 to 15 weeks.
+                What happens in each phase, what you get and how long it typically takes. With our AI-accelerated
+                workflow, most projects go from idea to launch in 3 to 8 weeks.
               </p>
             </div>
             <div className="rounded-2xl border border-line bg-raised p-6 sm:p-8">

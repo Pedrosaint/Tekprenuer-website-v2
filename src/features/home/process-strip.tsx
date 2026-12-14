@@ -7,9 +7,9 @@ import { Section } from '../../components/ui/section'
 
 /** Short duration chips for the stepper; the full wording lives in `process[].timeline`. */
 const durations: Record<string, string> = {
-  design: '1–3 weeks',
-  development: '3–10 weeks',
-  launch: '1–2 weeks',
+  design: '3–7 days',
+  development: '2–6 weeks',
+  launch: '2–5 days',
   growth: 'Ongoing',
 }
 
@@ -26,10 +26,11 @@ export function ProcessStrip() {
         </Reveal>
         <Reveal delay={0.08} className="flex flex-col gap-3 lg:pb-2">
           <p className="font-display text-xl font-semibold text-ink sm:text-2xl">
-            From design to growth, in four steps.
+            From idea to launch in as little as 3 weeks.
           </p>
           <p className="text-lead text-ink-muted">
-            A clear path with regular demos, so you always know where your project stands.
+            Our AI-accelerated workflow moves fast without cutting corners — a clear path with regular demos, so you
+            always know where your project stands.
           </p>
         </Reveal>
       </div>

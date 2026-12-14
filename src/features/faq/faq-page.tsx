@@ -15,7 +15,7 @@ export function Component() {
       <PageHero
         eyebrow="FAQ"
         title="Frequently asked questions"
-        lead="Quick answers about costs, timelines, support and how we work with founders."
+        lead="Quick answers about costs, timelines, support and how we work with businesses."
         crumbs={[{ label: 'Home', to: '/' }, { label: 'FAQ' }]}
       />
       <Suspense fallback={null}>

@@ -76,10 +76,10 @@ export function Header() {
           <Button
             to="/contact#brief"
             size="sm"
-            icon={<HugeIcon icon={Rocket01Icon} size={20} />}
-            className="gap-1.5! px-3! xl:hidden"
+            icon={<HugeIcon icon={Rocket01Icon} size={16} />}
+            className="min-h-9! gap-1.5! px-2.5! text-[0.8125rem]! xl:hidden"
           >
-            Start<span className="sr-only"> a project today</span>
+            Start a project<span className="sr-only"> today</span>
           </Button>
           <button
             ref={menuButton}

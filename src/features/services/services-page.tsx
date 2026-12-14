@@ -83,7 +83,7 @@ export function Component() {
           <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />8 services, 1 team
         </p>
         <Heading id="services-title" level={1} size="display" className="mt-5 max-w-3xl text-ink">
-          Services built for founders who want to grow.
+          Services built for businesses that want to grow.
         </Heading>
         <p className="text-lead mt-5 max-w-xl text-ink-muted">
           Grouped by where your startup is right now. Pick what you need today and add more as you grow.

@@ -1,6 +1,7 @@
 ﻿import { Suspense } from 'react'
-import { Cancel01Icon, Linkedin01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
+import { Cancel01Icon, Tick02Icon } from '@hugeicons/core-free-icons'
 import { HugeIcon } from '../../components/ui/huge-icon'
+import { LinkedInGlyph } from '../../components/ui/brand-icons'
 import { about, comparison, services, site, stats as siteStats } from '../../data/site-content'
 import { Button } from '../../components/ui/button'
 import { Heading } from '../../components/ui/heading'
@@ -12,14 +13,38 @@ import { Section } from '../../components/ui/section'
 const delivered = siteStats.find((stat) => stat.label === 'Projects Delivered')
 const stats: { value: string; label: string }[] = [
   { value: '2020', label: 'Founded' },
-  { value: delivered ? `${delivered.value}${delivered.suffix}` : '27+', label: 'Projects delivered for founders' },
+  { value: delivered ? `${delivered.value}${delivered.suffix}` : '27+', label: 'Projects delivered for businesses' },
   { value: String(services.length), label: 'Services under one roof' },
   { value: 'Lagos', label: 'Remote-first, working with clients anywhere' },
 ]
 
-// TODO(client): names, roles, one-liners, photos and LinkedIn URLs for the real team.
-// The dashed chips are deliberate placeholders; swap each card as the details arrive.
-const teamSlots = ['Founder', 'Lead Designer', 'Lead Engineer', 'Project Manager']
+// Daniel and Jude are client-confirmed. TODO(client): the other two members (name, role, photo, LinkedIn).
+// The dashed chips are deliberate placeholders; swap each as details arrive. No bio line, per the client.
+interface TeamSlot {
+  name?: string
+  role?: string
+  photo?: string
+  linkedin?: string
+  exampleRole: string
+}
+const teamSlots: TeamSlot[] = [
+  {
+    name: 'Daniel Ezekiel',
+    role: 'Chief Product Officer (CPO)',
+    photo: 'team-daniel',
+    linkedin: 'https://www.linkedin.com/in/danezekiel1',
+    exampleRole: 'CPO',
+  },
+  {
+    name: 'Nwaolisa Jude Chidera',
+    role: 'Head of Engineering & Project Delivery Lead',
+    photo: 'team-jude',
+    linkedin: 'https://www.linkedin.com/in/nwaolisa-jude-010b78335/',
+    exampleRole: 'Head of Engineering',
+  },
+  { exampleRole: 'Founder' },
+  { exampleRole: 'Lead Designer' },
+]
 
 const chip = 'inline-flex w-fit rounded-md border border-dashed border-brand/50 px-2.5 py-1 text-sm text-brand'
 
@@ -40,10 +65,10 @@ export function Component() {
           <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />About us
         </p>
         <Heading id="about-title" level={1} size="display" className="mt-5 max-w-4xl text-ink">
-          We help founders <span className="font-serif font-normal text-brand italic">build, launch and grow.</span>
+          We help businesses <span className="font-serif font-normal text-brand italic">build, launch and grow.</span>
         </Heading>
         <p className="text-lead mt-6 max-w-xl text-ink-muted">
-          {site.name} is a remote-first team based in Lagos, Nigeria. We partner with founders and growing businesses to design
+          {site.name} is a remote-first team based in Lagos, Nigeria. We partner with businesses and entrepreneurs to design
           and build digital products that drive real growth.
         </p>
 
@@ -66,9 +91,12 @@ export function Component() {
             <Heading id="story-title" level={2}>
               Technology, built around entrepreneurs.
             </Heading>
-            {/* TODO(client): 2 to 3 sentences — when Tekprenuers started, who started it, and the problem you kept seeing founders run into. */}
-            <p className="rounded-xl border border-dashed border-brand/50 p-5 text-sm text-brand">
-              [2 to 3 sentences: when {site.name} started, who started it, and the problem you kept seeing founders run into.]
+            <p className="text-lead text-ink-muted">
+              {site.name} was founded by a team of four passionate technology professionals who shared a common vision: making
+              technology more accessible and practical for entrepreneurs and businesses. We recognised that many businesses
+              struggle to turn their ideas into functional digital solutions, scale their operations, and compete in an
+              increasingly digital world. We started {site.name} to bridge that gap by combining creativity, technology, and
+              strategic thinking to help businesses grow.
             </p>
             <p className="text-lead text-ink-muted">Our focus is simple: {about.teaserFocus}</p>
           </Reveal>
@@ -77,7 +105,7 @@ export function Component() {
               <Picture
                 name="about-story"
                 skeleton
-                alt="Two colleagues celebrating a win at a shared desk"
+                alt="A crowd at a Lagos tech event beneath a banner reading Build. Ship. Scale."
                 sizes="(min-width: 1024px) 40vw, 90vw"
                 className="aspect-4/3 w-full object-cover"
               />
@@ -96,22 +124,53 @@ export function Component() {
           <p className="text-ink-muted lg:text-right">The team you will actually work with, from first call to launch.</p>
         </div>
         <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {teamSlots.map((role, index) => (
-            <li key={role}>
+          {teamSlots.map((member, index) => (
+            <li key={member.name ?? member.exampleRole}>
               <Reveal delay={(index % 4) * 0.07} className="flex h-full flex-col gap-3">
-                <div className="flex aspect-4/5 items-center justify-center rounded-xl border border-dashed border-brand/40 bg-brand/5">
-                  <span className="text-sm text-brand">[Team photo {index + 1}]</span>
-                </div>
+                {member.photo ? (
+                  <div className="overflow-hidden rounded-xl border border-line">
+                    <Picture
+                      name={member.photo}
+                      skeleton
+                      alt={`${member.name}, ${member.role} at ${site.name}`}
+                      sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw"
+                      className="aspect-4/5 w-full object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div className="flex aspect-4/5 items-center justify-center rounded-xl border border-dashed border-brand/40 bg-brand/5">
+                    <span className="text-sm text-brand">[Team photo {index + 1}]</span>
+                  </div>
+                )}
                 <div className="flex flex-col items-start gap-1.5">
-                  <span className={`${chip} font-display font-semibold`}>[Full name]</span>
-                  <span className="text-sm font-medium text-brand">[Role, e.g. {role}]</span>
-                  <span className="text-sm text-ink-muted">[One line on what they do for clients.]</span>
-                  <span
-                    aria-hidden="true"
-                    className="mt-1 inline-flex size-9 items-center justify-center rounded-lg border border-dashed border-brand/40 text-ink-muted"
-                  >
-                    <HugeIcon icon={Linkedin01Icon} size={18} />
-                  </span>
+                  {member.name ? (
+                    <span className="font-display text-lg font-semibold text-ink">{member.name}</span>
+                  ) : (
+                    <span className={`${chip} font-display font-semibold`}>[Full name]</span>
+                  )}
+                  {member.role ? (
+                    <span className="text-sm font-medium text-brand">{member.role}</span>
+                  ) : (
+                    <span className="text-sm font-medium text-brand">[Role, e.g. {member.exampleRole}]</span>
+                  )}
+                  {member.linkedin ? (
+                    <a
+                      href={member.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${member.name} on LinkedIn`}
+                      className="mt-1 inline-flex size-9 items-center justify-center rounded-lg border border-line text-[#0a66c2] transition-colors hover:border-ink/50"
+                    >
+                      <LinkedInGlyph />
+                    </a>
+                  ) : (
+                    <span
+                      aria-hidden="true"
+                      className="mt-1 inline-flex size-9 items-center justify-center rounded-lg border border-dashed border-brand/40 text-ink-muted"
+                    >
+                      <LinkedInGlyph />
+                    </span>
+                  )}
                 </div>
               </Reveal>
             </li>

@@ -36,9 +36,15 @@ const jobs = {
   'hero-faq': photo('hero-faq'),
   'hero-contact': photo('hero-contact'),
   'hero-legal': photo('hero-legal'),
+  // Team portraits (colour)
+  'team-daniel': { file: 'photos/team-daniel.png', widths: [480, 768], avif: 50, webp: 74 },
+  'team-jude': { file: 'photos/team-jude.png', widths: [480, 768], avif: 50, webp: 74 },
   'about-story': { file: 'photos/about-story.jpg', widths: [640, 1024], avif: 50, webp: 74 },
   // Live product screenshot (colour) for the featured work block.
   'qalox-shot': { file: 'photos/qalox-shot.png', widths: [640, 1024, 1600], avif: 50, webp: 74 },
+  // Real UIs (TailAdmin free demo) for the bento card's browser + phone mockups.
+  'ui-desktop': { file: 'photos/ui-desktop.png', widths: [480, 960], avif: 55, webp: 76 },
+  'ui-mobile': { file: 'photos/ui-mobile.png', widths: [240, 480], avif: 55, webp: 76 },
 }
 // SVG logos are copied as-is.
 const svgs = { getelectric: 'getelectric.svg' }

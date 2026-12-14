@@ -137,9 +137,25 @@
       1600
     ]
   },
+  "team-daniel": {
+    "width": 996,
+    "height": 1579,
+    "widths": [
+      480,
+      768
+    ]
+  },
+  "team-jude": {
+    "width": 1056,
+    "height": 1489,
+    "widths": [
+      480,
+      768
+    ]
+  },
   "about-story": {
     "width": 1920,
-    "height": 1280,
+    "height": 1507,
     "widths": [
       640,
       1024
@@ -152,6 +168,22 @@
       640,
       1024,
       1600
+    ]
+  },
+  "ui-desktop": {
+    "width": 1366,
+    "height": 620,
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "ui-mobile": {
+    "width": 878,
+    "height": 1480,
+    "widths": [
+      240,
+      480
     ]
   },
   "getelectric": {

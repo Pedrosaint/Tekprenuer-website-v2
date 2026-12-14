@@ -32,7 +32,7 @@ function NewsletterFormInner({ endpoint }: { endpoint: string }) {
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-3" aria-labelledby={`${id}-label`}>
       <label id={`${id}-label`} htmlFor={`${id}-email`} className="text-sm font-medium text-ink">
-        Get occasional insights for founders
+        Get occasional insights for businesses
       </label>
       <div className="flex flex-col gap-2 sm:flex-row">
         <input

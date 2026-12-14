@@ -10,7 +10,7 @@ const rest = projects.filter((project) => project.slug !== featured.slug)
 // Students onboarded is client-confirmed (1,300). REVIEW: the launch-time figure is still an illustrative stand-in.
 const results = [
   { value: '1,300+', label: 'Students onboarded' },
-  { value: '8 weeks', label: 'From kickoff to launch' },
+  { value: '6 weeks', label: 'From kickoff to launch' },
 ]
 
 /** Our work: an editorial header, the featured Qalox project (live screenshot + results), then the project carousel. */
@@ -26,10 +26,10 @@ export function FeaturedWorkSection() {
         </Reveal>
         <Reveal delay={0.08} className="flex flex-col gap-3 lg:pb-2">
           <p className="font-display text-xl font-semibold text-ink sm:text-2xl">
-            Platforms we have helped founders bring to life.
+            Platforms we have helped businesses bring to life.
           </p>
           <p className="text-lead text-ink-muted">
-            Products built with founders across education, startups and healthcare.
+            Products built with businesses across education, startups and healthcare.
           </p>
         </Reveal>
       </div>

@@ -22,7 +22,7 @@ export function FaqPreview() {
               <span className="mt-2 block font-serif italic text-brand">questions?</span>
             </h2>
             <p className="mt-6 font-display text-xl font-semibold text-ink sm:text-2xl">
-              The things founders ask us before they start.
+              The things businesses ask us before they start.
             </p>
           </Reveal>
           <Reveal delay={0.08}>

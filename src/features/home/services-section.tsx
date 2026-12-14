@@ -1,14 +1,15 @@
 import type { ReactNode } from 'react'
 import type { IconKey } from '../../data/site-content'
+import { Picture } from '../../components/ui/picture'
 import { Button } from '../../components/ui/button'
 import { Icon } from '../../components/ui/icon'
 import { Reveal } from '../../components/ui/reveal'
 import { Section } from '../../components/ui/section'
 
-/** The eight services in bento order, with one-line blurbs written for this grid (full copy lives on /services). */
+/** The eight services in bento order (the numbers follow the visual order: the featured card reads 01). */
 const cards: { slug: string; icon: IconKey; title: string; text: string }[] = [
-  { slug: 'ai-powered-solutions', icon: 'brain', title: 'AI-Powered Solutions', text: 'Chatbots and automations that answer customers instantly.' },
   { slug: 'web-app-development', icon: 'code', title: 'Web & App Development', text: 'Responsive websites and mobile apps that are fast, reliable and easy to use.' },
+  { slug: 'ai-powered-solutions', icon: 'brain', title: 'AI-Powered Solutions', text: 'Chatbots and automations that answer customers instantly.' },
   { slug: 'ui-ux-design', icon: 'layout', title: 'UI/UX Design', text: 'Interfaces users understand on first use.' },
   { slug: 'software-development', icon: 'cpu', title: 'Software Development', text: 'Secure software built for performance.' },
   { slug: 'branding-design', icon: 'palette', title: 'Branding & Design', text: 'A name, look and voice people remember.' },
@@ -21,35 +22,35 @@ const number = (slug: string) => String(cards.findIndex((card) => card.slug === 
 const card = (slug: string) => cards.find((item) => item.slug === slug)!
 
 /**
- * A small plain-shapes illustration (browser window + phone) for the featured card. Flat divs only: no image,
- * no gradients. The browser bleeds off the card's bottom-right corner (the negative margins cancel the card's
- * padding; the card's overflow-hidden clips it), with the phone overlapping its left edge and space kept on the left.
+ * Browser + phone mockups for the featured card, showing real third-party product UIs
+ * (TailAdmin's free demo dashboard; not Qalox, whose shots already appear in "Our work").
+ * Same geometry as the original illustration: both devices run off the card's bottom/right
+ * edges (the negative margins cancel the card's padding and the card's overflow-hidden clips them).
  */
 function AppIllustration() {
   return (
     <div aria-hidden="true" className="relative mt-auto -mr-6 -mb-6 h-48 pt-8 sm:-mr-8 sm:-mb-8 sm:h-56">
-      {/* Browser window, running off the right and bottom edges */}
-      <div className="absolute top-8 right-0 bottom-0 left-[28%] rounded-tl-xl bg-navy-950 p-4 sm:left-[36%]">
-        <div className="flex gap-1.5">
+      {/* Browser window with a real analytics dashboard, running off the right and bottom edges */}
+      <div className="absolute top-8 right-0 bottom-0 left-[28%] overflow-hidden rounded-tl-xl bg-navy-950 sm:left-[36%]">
+        <div className="flex items-center gap-1.5 px-4 py-2.5">
           <span className="size-2 rounded-full bg-royal-400" />
           <span className="size-2 rounded-full bg-royal-300" />
           <span className="size-2 rounded-full bg-white/70" />
+          <span className="ml-3 h-3 max-w-40 flex-1 rounded-full bg-white/10" />
         </div>
-        <div className="mt-3 h-2 w-2/3 rounded-full bg-royal-500/80" />
-        <div className="mt-2 h-2 w-1/2 rounded-full bg-royal-800" />
-        <div className="mt-4 grid grid-cols-3 gap-2">
-          <div className="h-20 rounded-md bg-royal-800" />
-          <div className="h-20 rounded-md bg-royal-800" />
-          <div className="h-20 rounded-md bg-royal-800" />
+        <div className="absolute inset-x-0 top-8 bottom-0 bg-white">
+          <Picture name="ui-desktop" alt="" sizes="22rem" className="size-full object-cover object-top" />
         </div>
       </div>
-      {/* Phone in front of the browser, half over its left edge, running off the card's bottom like the browser */}
-      <div className="absolute top-16 -bottom-8 left-[14%] z-10 w-24 overflow-hidden rounded-2xl bg-white p-2.5 sm:top-20 sm:left-[27%] sm:w-28">
-        <div className="mx-auto h-1 w-8 rounded-full bg-navy-100" />
-        <div className="mt-2 h-16 rounded-lg bg-royal-100" />
-        <div className="mt-2 h-2 w-4/5 rounded-full bg-navy-100" />
-        <div className="mt-1.5 h-2 w-3/5 rounded-full bg-navy-100" />
-        <div className="mt-2 h-6 rounded-md bg-royal-700" />
+      {/* Phone in front of the browser: a real-looking handset (dark body, island notch) with a real app screen */}
+      <div className="absolute top-16 -bottom-8 left-[14%] z-10 w-24 rounded-2xl bg-navy-950 p-1 sm:top-20 sm:left-[27%] sm:w-28">
+        <div className="relative size-full overflow-hidden rounded-xl bg-white">
+          {/* The app screen starts below an empty status-bar strip, so the notch never covers it. */}
+          <div className="absolute inset-x-0 top-5 bottom-0">
+            <Picture name="ui-mobile" alt="" sizes="7rem" className="size-full object-cover object-top" />
+          </div>
+          <div className="absolute top-1.5 left-1/2 h-2 w-8 -translate-x-1/2 rounded-full bg-navy-950" />
+        </div>
       </div>
     </div>
   )
@@ -86,7 +87,7 @@ export function ServicesSection() {
         </Reveal>
         <Reveal delay={0.08} className="flex flex-col gap-3 lg:pb-2">
           <p className="font-display text-xl font-semibold text-ink sm:text-2xl">
-            Services built for founders who want to grow.
+            Services built for businesses that want to grow.
           </p>
           <p className="text-lead text-ink-muted">
             From first idea to a product people love, everything you need under one roof.

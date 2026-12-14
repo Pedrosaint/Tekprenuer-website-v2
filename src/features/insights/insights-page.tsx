@@ -15,7 +15,7 @@ export function Component() {
     <>
       <PageHero
         eyebrow="Insights"
-        title="Resources for founders building with technology"
+        title="Resources for businesses building with technology"
         lead="Practical notes on building, launching and growing digital products."
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Insights' }]}
       />
@@ -42,7 +42,7 @@ export function Component() {
           <div className="mx-auto flex w-full flex-col items-center gap-6 text-center lg:w-1/2">
             <Heading level={2}>Our first articles are on the way</Heading>
             <p className="text-lead text-ink-muted">
-              We are preparing practical guides for founders. In the meantime, see how we work or tell us about your project.
+              We are preparing practical guides for businesses. In the meantime, see how we work or tell us about your project.
             </p>
             <NewsletterForm />
             <div className="flex flex-wrap justify-center gap-3">

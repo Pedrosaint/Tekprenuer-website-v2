@@ -20,7 +20,7 @@ const featured = projects.find((project) => project.slug === 'qalox')!
 // stand-in — replace each with the number the client has approved before launch.
 const featuredResults = [
   { value: '1,300+', label: 'Students onboarded' },
-  { value: '8 weeks', label: 'From kickoff to launch' },
+  { value: '6 weeks', label: 'From kickoff to launch' },
 ]
 const keyResults: Record<string, string> = {
   qalox: '1,300+ students onboarded',
@@ -76,7 +76,7 @@ export function Component() {
           <span aria-hidden="true" className="size-1.5 rounded-full bg-brand" />Our work
         </p>
         <Heading id="work-title" level={1} size="display" className="mt-5 text-ink">
-          Platforms built with founders
+          Platforms built with businesses
           <span className="mt-1 block font-serif font-normal text-brand italic">across Nigeria.</span>
         </Heading>
         <p className="text-lead mt-5 max-w-xl text-ink-muted">

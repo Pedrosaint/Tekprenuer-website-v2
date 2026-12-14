@@ -118,7 +118,7 @@ export const routeMetas = (): RouteMeta[] => [
   {
     path: '/insights',
     title: `Insights and resources | ${site.name}`,
-    description: 'Articles and resources for founders building with technology.',
+    description: 'Articles and resources for businesses building with technology.',
     // A "coming soon" page is thin content: keep it out of search results until there are real posts.
     noindex: publishedPosts.length === 0,
     priority: 0.5,
@@ -136,7 +136,7 @@ export const routeMetas = (): RouteMeta[] => [
   {
     path: '/faq',
     title: `Frequently asked questions | ${site.name}`,
-    description: 'Answers about costs, timelines, support and how we work with founders.',
+    description: 'Answers about costs, timelines, support and how we work with businesses.',
     priority: 0.6,
     jsonLd: [faqJsonLd(faqs), breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'FAQ', path: '/faq' }])],
   },

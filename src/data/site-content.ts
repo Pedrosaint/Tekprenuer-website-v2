@@ -176,13 +176,13 @@ export const hero = {
   eyebrow: 'Tech agency · Lagos, Nigeria',
   headline: 'Promote Your Business With Tech',
   subcopy:
-    'We empower startups and entrepreneurs with enterprise grade technology to build, scale, and lead.',
+    'We empower startups, businesses, and entrepreneurs with innovative technology solutions to build, scale, and thrive in an increasingly digital world.',
   primaryCta: 'Explore our services',
   secondaryCta: 'Book a free consultation',
 }
 
 export const trust = {
-  headline: 'Trusted by founders across Nigeria',
+  headline: 'Empowering businesses, around the world',
   /** TODO(client): a real, verifiable client count. Leave null to keep the line above. */
   clientCount: null as number | null,
 }
@@ -223,16 +223,16 @@ export const about = {
   // Verbatim client copy, kept in parts so each can be styled separately.
   teaserTitle: 'Tekprenuers bridges technology and entrepreneurship.',
   teaserBody:
-    'We partner with founders and growing businesses to design and build scalable digital solutions that drive real growth.',
+    'We partner with businesses and entrepreneurs to design and build scalable digital solutions that drive real growth.',
   teaserFocus: 'using technology to help entrepreneurs build, scale, and succeed.',
   // REVIEW: expanded About copy, written from the verified teaser above.
   story: [
-    'Tekprenuers bridges technology and entrepreneurship. We partner with founders and growing businesses to design and build scalable digital solutions that drive real growth.',
+    'Tekprenuers bridges technology and entrepreneurship. We partner with businesses and entrepreneurs to design and build scalable digital solutions that drive real growth.',
     'Our focus is simple: using technology to help entrepreneurs build, scale, and succeed. We are a remote-first team based in Lagos, Nigeria, working with clients wherever they are.',
   ],
   mission: 'To help entrepreneurs build, scale, and succeed with enterprise grade technology.',
   principles: [
-    { title: 'Founder-first', text: 'We work the way founders do: quickly, clearly and with the business outcome in view.' },
+    { title: 'Business-first', text: 'We work the way business owners do: quickly, clearly and with the outcome in view.' },
     { title: 'Built to scale', text: 'We design and build digital solutions that can grow with your customers and your team.' },
     { title: 'Honest by default', text: 'Plain-language scoping, realistic timelines and one clear support policy.' },
   ],
@@ -584,7 +584,7 @@ export const process: ProcessPhase[] = [
       'Interactive prototype reviewed with you',
     ],
     youGet: ['Project scope and plan', 'Wireframes and UI designs', 'Clickable prototype', 'Fixed next steps'],
-    timeline: 'Indicative: 1–3 weeks',
+    timeline: 'Indicative: 3–7 days',
   },
   {
     step: 2,
@@ -599,7 +599,7 @@ export const process: ProcessPhase[] = [
       'Testing across devices, performance and security checks',
     ],
     youGet: ['Working product in staging', 'Regular progress demos', 'Test results', 'Technical documentation'],
-    timeline: 'Indicative: 3–10 weeks, depending on scope',
+    timeline: 'Indicative: 2–6 weeks, depending on scope',
   },
   {
     step: 3,
@@ -614,7 +614,7 @@ export const process: ProcessPhase[] = [
       'Launch-day support',
     ],
     youGet: ['Live product', 'Admin training', 'Handover documents', 'Launch support'],
-    timeline: 'Indicative: 1–2 weeks',
+    timeline: 'Indicative: 2–5 days',
   },
   {
     step: 4,
@@ -654,9 +654,9 @@ export const supportPromise = {
   text: 'Browse topics, find resources, or chat with our team. If you have a question or need assistance, we have answers.',
 }
 
-/** REVIEW: "Why founders choose us" comparison. */
+/** REVIEW: "Why businesses choose us" comparison. */
 export const comparison = {
-  title: 'Why founders choose us',
+  title: 'Why businesses choose us',
   intro: 'Common frustrations when building with technology, and how we work differently.',
   rows: [
     { pain: 'Design, development and growth are split across different people.', answer: 'One team takes you from design to launch and growth, with one point of contact.' },
@@ -679,7 +679,7 @@ export const pricing: PricingPackage[] = [
   {
     id: 'starter',
     name: 'Starter',
-    audience: 'Early-stage founders validating an idea',
+    audience: 'Early-stage businesses validating an idea',
     summary: 'A focused first version: launch quickly, learn from real users.',
     features: ['Discovery call and scope', 'Brand-aligned UI design', 'Responsive website or MVP', 'Launch support'],
     cta: 'Request a quote',
@@ -716,10 +716,10 @@ export const pricingNotes = [
 export const faqs: (Faq & { preview: boolean })[] = [
   { question: 'What does Tekprenuers do?', answer: 'We help startups and entrepreneurs build, scale and lead with technology: websites, mobile apps, custom software, UI/UX design, branding, eCommerce, AI solutions and digital marketing.', preview: true },
   { question: 'How much does a project cost?', answer: 'Every project is scoped individually, so we do not publish fixed prices. Tell us about your goals and we will send a written quote after a short discovery call.', preview: true },
-  { question: 'How long does a project take?', answer: 'It depends on scope. A focused first version often takes a few weeks, while larger platforms take longer. We will give an indicative timeline in your proposal.', preview: true },
+  { question: 'How long does a project take?', answer: 'Faster than you might expect. Our AI-accelerated workflow means a focused first version typically goes live in 3 to 8 weeks, with larger platforms taking longer. You will get an exact timeline in your proposal.', preview: true },
   { question: 'What support do you offer after launch?', answer: site.support.policy, preview: true },
   { question: 'Do I own the code and designs?', answer: 'Ownership and licensing terms are agreed in writing before work starts, so you know exactly what you own. Ask us for details when you request a quote.', preview: true },
-  { question: 'Do you work with clients outside Lagos?', answer: 'Yes. We are remote-first, so we work with founders and businesses wherever they are.', preview: false },
+  { question: 'Do you work with clients outside Lagos?', answer: 'Yes. We are remote-first, so we work with businesses and entrepreneurs wherever they are.', preview: false },
   { question: 'What do you need from us to get started?', answer: 'A short description of what you want to achieve, who it is for, and any timeline or budget range you have in mind. Our project-brief form on the contact page covers all of this.', preview: false },
   { question: 'Can you work with our existing website or app?', answer: 'Yes. We can audit, improve or extend what you already have rather than rebuilding from scratch.', preview: true },
   { question: 'How do we get in touch?', answer: `Use the contact form, email ${site.contact.email}, or message us on WhatsApp at ${site.contact.phoneDisplay}.`, preview: false },

@@ -2,8 +2,8 @@
  * Pure SEO helpers shared by the app (runtime <Seo/>) and the build plugin
  * (plugins/seo-plugin.ts). No browser or Vite-only APIs in this file.
  */
-import { about, faqs, legalDocs, posts, projects, services, site } from '../data/site-content.ts'
-import type { Faq, Project, Service } from '../data/site-content.ts'
+import { about, faqs, legalDocs, posts, site } from '../data/site-content.ts'
+import type { Faq } from '../data/site-content.ts'
 import { isPlaceholder } from './placeholder.ts'
 
 export type JsonLd = Record<string, unknown>
@@ -64,17 +64,6 @@ export const faqJsonLd = (items: readonly Faq[]): JsonLd => ({
   })),
 })
 
-export const serviceJsonLd = (service: Service): JsonLd => ({
-  '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: service.title,
-  description: service.summary,
-  url: absoluteUrl(`/services/${service.slug}`),
-  serviceType: service.title,
-  provider: { '@id': `${SITE_URL}/#organization` },
-  areaServed: 'NG',
-})
-
 export const breadcrumbJsonLd = (trail: { name: string; path: string }[]): JsonLd => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -84,36 +73,6 @@ export const breadcrumbJsonLd = (trail: { name: string; path: string }[]): JsonL
     name: item.name,
     item: absoluteUrl(item.path),
   })),
-})
-
-const projectMeta = (project: Project): RouteMeta => ({
-  path: `/work/${project.slug}`,
-  title: `${project.name}: ${project.category} | ${site.name}`,
-  description: `${project.name} is a ${project.category.toLowerCase()} built with ${site.name}. ${project.summary}`,
-  priority: 0.6,
-  jsonLd: [
-    breadcrumbJsonLd([
-      { name: 'Home', path: '/' },
-      { name: 'Work', path: '/work' },
-      { name: project.name, path: `/work/${project.slug}` },
-    ]),
-  ],
-})
-
-const serviceMeta = (service: Service): RouteMeta => ({
-  path: `/services/${service.slug}`,
-  title: `${service.title} | ${site.name}`,
-  description: `${service.summary} ${service.overview[0] ?? ''}`.slice(0, 158),
-  priority: 0.8,
-  jsonLd: [
-    serviceJsonLd(service),
-    faqJsonLd(service.faqs),
-    breadcrumbJsonLd([
-      { name: 'Home', path: '/' },
-      { name: 'Services', path: '/services' },
-      { name: service.title, path: `/services/${service.slug}` },
-    ]),
-  ],
 })
 
 const publishedPosts = posts.filter((post) => post.status === 'published' && !isPlaceholder(post.title))
@@ -142,7 +101,6 @@ export const routeMetas = (): RouteMeta[] => [
     priority: 0.9,
     jsonLd: [breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }])],
   },
-  ...services.map(serviceMeta),
   {
     path: '/work',
     title: `Our work: platforms we have built | ${site.name}`,
@@ -150,20 +108,12 @@ export const routeMetas = (): RouteMeta[] => [
     priority: 0.8,
     jsonLd: [breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work' }])],
   },
-  ...projects.map(projectMeta),
   {
     path: '/process',
     title: `How we work: Design, Development, Launch, Growth | ${site.name}`,
     description: 'Our four-phase process: what happens in each phase, what you get and indicative timelines.',
     priority: 0.7,
     jsonLd: [breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Process', path: '/process' }])],
-  },
-  {
-    path: '/pricing',
-    title: `Engagement packages: Starter, Growth, Custom | ${site.name}`,
-    description: 'Starter, Growth and Custom engagement packages. Every project is scoped individually: request a quote.',
-    priority: 0.7,
-    jsonLd: [breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Pricing', path: '/pricing' }])],
   },
   {
     path: '/insights',

@@ -16,7 +16,6 @@ const sitemap = [
   { label: 'Services', to: '/services' },
   { label: 'Work', to: '/work' },
   { label: 'Process', to: '/process' },
-  { label: 'Pricing', to: '/pricing' },
   ...(publishedPosts.length > 0 ? [{ label: 'Insights', to: '/insights' }] : []),
   { label: 'FAQ', to: '/faq' },
   { label: 'Contact', to: '/contact' },
@@ -28,8 +27,9 @@ export function Footer() {
   return (
     <footer className="tone-band border-t border-line pt-16 pb-8">
       <Container className="flex flex-col gap-12">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.3fr_0.7fr_1fr_1.1fr]">
-          <div className="flex flex-col gap-5">
+        {/* On phones the two link lists share a row, so the footer is half as long to scroll. */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-12 lg:grid-cols-[1.3fr_0.7fr_1fr_1.1fr]">
+          <div className="col-span-2 flex flex-col gap-5 lg:col-span-1">
             <Logo />
             <p className="text-ink-muted">{site.description}</p>
             <p className="text-sm text-ink-muted">{site.support.policy}</p>
@@ -55,7 +55,7 @@ export function Footer() {
             <ul className="flex flex-col">
               {services.map((service) => (
                 <li key={service.slug}>
-                  <Link to={`/services/${service.slug}`} className={linkClass}>
+                  <Link to="/services" className={linkClass}>
                     {service.title}
                   </Link>
                 </li>
@@ -63,23 +63,23 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <h2 className="mb-4 font-sans text-base font-medium text-ink">Contact</h2>
             <ul className="flex flex-col gap-3 text-ink-muted">
               <li className="flex items-start gap-3">
-                <HugeIcon icon={Mail01Icon} size={18} className="mt-1 shrink-0 text-accent-ink" />
+                <HugeIcon icon={Mail01Icon} size={18} className="mt-1 shrink-0 text-brand" />
                 <a href={`mailto:${site.contact.email}`} className="transition-colors hover:text-ink">
                   {site.contact.email}
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <HugeIcon icon={Call02Icon} size={18} className="mt-1 shrink-0 text-accent-ink" />
+                <HugeIcon icon={Call02Icon} size={18} className="mt-1 shrink-0 text-brand" />
                 <a href={`tel:${site.contact.phone}`} className="transition-colors hover:text-ink">
                   {site.contact.phoneDisplay}
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <HugeIcon icon={WhatsappIcon} size={18} className="mt-1 shrink-0 text-accent-ink" />
+                <HugeIcon icon={WhatsappIcon} size={18} className="mt-1 shrink-0 text-brand" />
                 <a
                   href={whatsappHref(site.contact.whatsappWelcome)}
                   target="_blank"
@@ -90,7 +90,7 @@ export function Footer() {
                 </a>
               </li>
               <li className="flex items-start gap-3">
-                <HugeIcon icon={Location01Icon} size={18} className="mt-1 shrink-0 text-accent-ink" />
+                <HugeIcon icon={Location01Icon} size={18} className="mt-1 shrink-0 text-brand" />
                 <span>
                   {site.contact.office}
                   <br />

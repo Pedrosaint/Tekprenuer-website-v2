@@ -1,7 +1,7 @@
 import { site } from '../../data/site-content'
-import { Calendar03Icon, Call02Icon, Mail01Icon, WhatsappIcon } from '@hugeicons/core-free-icons'
+import { Call02Icon, Mail01Icon, Rocket01Icon, WhatsappIcon } from '@hugeicons/core-free-icons'
 import { HugeIcon } from '../../components/ui/huge-icon'
-import { bookingTarget, whatsappHref } from '../../lib/contact'
+import { whatsappHref } from '../../lib/contact'
 import { OrbitFallback } from '../three/orbit-fallback'
 import { SceneHost } from '../three/scene-host'
 import { Button } from '../ui/button'
@@ -14,7 +14,7 @@ interface CtaBandProps {
   lead?: string
 }
 
-/** Final conversion band: headline, booking CTA and direct phone / email / WhatsApp buttons, over a live 3D orbit scene. */
+/** Final conversion band: headline and direct phone / email / WhatsApp buttons, over a live 3D orbit scene. */
 export function CtaBand({
   title = "Let's build something that grows your business",
   lead = 'Tell us what you are working on. We will reply with clear next steps, not a sales script.',
@@ -37,8 +37,8 @@ export function CtaBand({
         </Heading>
         <p className="text-lead text-ink-muted">{lead}</p>
         <div className="flex flex-wrap gap-3">
-          <Button {...bookingTarget()} size="lg" icon={<HugeIcon icon={Calendar03Icon} size={20} />}>
-            Book a free consultation
+          <Button to="/contact#brief" size="lg" icon={<HugeIcon icon={Rocket01Icon} size={20} />}>
+            Start a project today
           </Button>
         </div>
         <div className="flex flex-wrap gap-3">

@@ -49,7 +49,7 @@ export function Testimonials() {
               exit={{ opacity: 0, y: -16 }}
               className="flex flex-col items-center gap-6 text-center"
             >
-              <HugeIcon icon={QuoteDownIcon} size={36} className="text-accent-ink" />
+              <HugeIcon icon={QuoteDownIcon} size={36} className="text-brand" />
               <blockquote className="font-display text-xl leading-relaxed text-ink sm:text-2xl">{current.quote}</blockquote>
               <figcaption className="text-ink-muted">
                 <span className="font-medium text-ink">{current.name}</span>, {current.role}, {current.company}

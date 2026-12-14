@@ -11,7 +11,7 @@ interface SceneProps {
 
 const RINGS = [
   { radius: 2.3, tilt: [1.2, 0.2, 0], speed: 0.22, color: '#8fb0ff', opacity: 0.7 },
-  { radius: 2.9, tilt: [0.5, 0.9, 0.3], speed: -0.16, color: '#fb923c', opacity: 0.85 },
+  { radius: 2.9, tilt: [0.5, 0.9, 0.3], speed: -0.16, color: '#5a85f5', opacity: 0.85 },
   { radius: 3.6, tilt: [-0.7, 0.3, 1.0], speed: 0.1, color: '#ffffff', opacity: 0.3 },
 ]
 
@@ -67,7 +67,7 @@ function Orbit({ onReady }: Pick<SceneProps, 'onReady'>) {
     <>
       <hemisphereLight args={['#bcd0ff', '#050c2b', 1]} />
       <directionalLight position={[3, 4, 5]} intensity={2.2} />
-      <pointLight position={[-4, -2, 3]} intensity={30} distance={14} color="#fb923c" />
+      <pointLight position={[-4, -2, 3]} intensity={30} distance={14} color="#8fb0ff" />
 
       <group ref={root}>
         <group ref={core}>
@@ -77,7 +77,7 @@ function Orbit({ onReady }: Pick<SceneProps, 'onReady'>) {
           </mesh>
           <mesh scale={1.04}>
             <icosahedronGeometry args={[1.2, 1]} />
-            <meshBasicMaterial color="#fdba74" wireframe transparent opacity={0.55} />
+            <meshBasicMaterial color="#8fb0ff" wireframe transparent opacity={0.55} />
           </mesh>
         </group>
 

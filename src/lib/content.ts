@@ -1,6 +1,6 @@
 import { posts, projects, services, testimonials, values, about, site } from '../data/site-content'
 import type { Project, Service } from '../data/site-content'
-import { isPlaceholder, real } from './placeholder'
+import { isPlaceholder } from './placeholder'
 
 /**
  * Derived views of src/data/site-content.ts. Anything that is empty or placeholder-only is
@@ -29,19 +29,6 @@ export const projectsForService = (service: Service): Project[] =>
 
 export const servicesForProject = (project: Project): Service[] =>
   project.serviceSlugs.map((slug) => getService(slug)).filter((service): service is Service => service !== undefined)
-
-/** Case-study fields with any TODO(client) placeholders removed. */
-export const caseStudyContent = (project: Project) => {
-  const { problem, solution, outcome, stack, screenshots, liveUrl } = project.caseStudy
-  return {
-    problem: isPlaceholder(problem) ? null : problem,
-    solution: isPlaceholder(solution) ? null : solution,
-    outcome: isPlaceholder(outcome) ? null : outcome,
-    stack: real(stack),
-    screenshots: real(screenshots),
-    liveUrl: isPlaceholder(liveUrl) ? null : liveUrl,
-  }
-}
 
 export const realSocials = site.socials.filter((social) => !isPlaceholder(social.url))
 

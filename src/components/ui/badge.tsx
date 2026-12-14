@@ -3,7 +3,7 @@ import { cn } from '../../lib/cn'
 
 const tones = {
   brand: 'bg-royal-700/10 text-brand ring-1 ring-inset ring-royal-700/20 dark:bg-royal-300/10 dark:ring-royal-300/25',
-  accent: 'bg-orange-400/15 text-accent-ink ring-1 ring-inset ring-orange-400/40',
+  accent: 'bg-royal-300/15 text-accent-ink ring-1 ring-inset ring-royal-300/40',
   outline: 'text-ink-muted ring-1 ring-inset ring-line',
   soft: 'bg-ink/5 text-ink ring-1 ring-inset ring-ink/15',
 } as const

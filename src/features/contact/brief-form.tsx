@@ -1,9 +1,10 @@
-import { useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { Alert02Icon, CheckmarkCircle02Icon, Mail01Icon, WhatsappIcon } from '@hugeicons/core-free-icons'
 import { HugeIcon } from '../../components/ui/huge-icon'
 import type { ChangeEvent, FormEvent } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { budgetRanges, pricing, services, timelines } from '../../data/site-content'
+import { Link, useSearchParams } from 'react-router-dom'
+import { budgetRanges, pricing, timelines } from '../../data/site-content'
+import { cn } from '../../lib/cn'
 import { useHydrated } from '../../lib/use-hydrated'
 import { Button } from '../../components/ui/button'
 import { Heading } from '../../components/ui/heading'
@@ -20,11 +21,34 @@ import { FormField } from './form-field'
 
 type Status = 'idle' | 'sending' | 'sent' | 'fallback'
 
-const serviceOptions = ['Free consultation', ...services.map((service) => service.title), 'Something else']
+/** The "What do you need?" chips, in the order of the design. Any mix can be picked. */
+const needOptions = [
+  'Web & app development',
+  'UI/UX design',
+  'Software development',
+  'AI solutions',
+  'Branding & design',
+  'eCommerce',
+  'Marketing & digital',
+  'Project management',
+  'Not sure yet',
+]
 
-/** The interest named by ?topic= (a service slug or "consultation"), or '' when there is none. */
+/** Service slug (?topic=) -> the chip it preselects. */
+const needForSlug: Record<string, string> = {
+  'web-app-development': 'Web & app development',
+  'ui-ux-design': 'UI/UX design',
+  'software-development': 'Software development',
+  'ai-powered-solutions': 'AI solutions',
+  'branding-design': 'Branding & design',
+  'ecommerce-solutions': 'eCommerce',
+  'marketing-digital': 'Marketing & digital',
+  'project-management': 'Project management',
+}
+
+/** The chip named by ?topic= (a service slug or "consultation"), or '' when there is none. */
 const serviceForTopic = (topic: string | null): string =>
-  topic === 'consultation' ? 'Free consultation' : (services.find((item) => item.slug === topic)?.title ?? '')
+  topic === 'consultation' ? 'Not sure yet' : (needForSlug[topic ?? ''] ?? '')
 
 const messageForPackage = (id: string | null): string => {
   const pack = pricing.find((item) => item.id === id)
@@ -64,6 +88,17 @@ export function BriefForm() {
   const [openedAt] = useState(() => Date.now())
   const formRef = useRef<HTMLFormElement>(null)
   const resultRef = useRef<HTMLDivElement>(null)
+  const needsLabelId = useId()
+
+  // The chips edit one comma-separated string so the rest of the pipeline (validation, email, WhatsApp) is unchanged.
+  const selectedNeeds = values.service ? values.service.split(', ') : []
+  const toggleNeed = (option: string) => {
+    const next = selectedNeeds.includes(option)
+      ? selectedNeeds.filter((item) => item !== option)
+      : [...selectedNeeds, option]
+    setEdits((current) => ({ ...current, service: next.join(', ') }))
+    if (errors.service) setErrors((current) => ({ ...current, service: undefined }))
+  }
 
   const set = (name: keyof BriefValues) => (event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const value = event.target.value
@@ -128,9 +163,9 @@ export function BriefForm() {
         ref={resultRef}
         tabIndex={-1}
         role="alert"
-        className="flex flex-col items-start gap-4 rounded-card border border-orange-400/60 bg-orange-400/10 p-8 outline-none"
+        className="flex flex-col items-start gap-4 rounded-card border border-line bg-surface-alt p-8 outline-none"
       >
-        <HugeIcon icon={Alert02Icon} size={36} className="text-accent-ink" />
+        <HugeIcon icon={Alert02Icon} size={36} className="text-brand" />
         <Heading level={2} size="h3">
           One more step to send your brief
         </Heading>
@@ -189,7 +224,7 @@ export function BriefForm() {
             />
           )}
         </FormField>
-        <FormField label="Phone / WhatsApp" name="phone" error={errors.phone} hint="Include your country code, e.g. +234.">
+        <FormField label="Phone or WhatsApp" name="phone" error={errors.phone} hint="Include your country code, e.g. +234.">
           {(control) => (
             <input
               {...control}
@@ -207,18 +242,38 @@ export function BriefForm() {
             <input {...control} type="text" autoComplete="organization" value={values.company} onChange={set('company')} />
           )}
         </FormField>
-        <FormField label="I am interested in" name="service" required error={errors.service} className="sm:col-span-2">
-          {(control) => (
-            <select {...control} value={values.service} onChange={set('service')} onBlur={validateField('service')}>
-              <option value="">Choose an option…</option>
-              {serviceOptions.map((option) => (
-                <option key={option} value={option}>
+        <div className="flex flex-col gap-2.5 sm:col-span-2">
+          <span id={needsLabelId} className="text-sm font-medium text-ink">
+            What do you need?
+            <span aria-hidden="true" className="ml-1 text-red-600 dark:text-red-300">
+              *
+            </span>
+            <span className="ml-2 font-normal text-ink-muted">Pick any</span>
+          </span>
+          <div role="group" aria-labelledby={needsLabelId} className="flex flex-wrap gap-2">
+            {needOptions.map((option) => {
+              const selected = selectedNeeds.includes(option)
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  name="service"
+                  aria-pressed={selected}
+                  onClick={() => toggleNeed(option)}
+                  className={cn(
+                    'inline-flex min-h-10 items-center rounded-full border px-4 text-sm font-medium transition-colors',
+                    selected ? 'border-cta bg-cta text-cta-ink' : 'border-line bg-surface text-ink hover:border-ink/40',
+                  )}
+                >
                   {option}
-                </option>
-              ))}
-            </select>
+                </button>
+              )
+            })}
+          </div>
+          {errors.service && (
+            <p className="text-sm font-medium text-red-700 dark:text-red-300">{errors.service}</p>
           )}
-        </FormField>
+        </div>
         <FormField label="Budget range" name="budget" error={errors.budget}>
           {(control) => (
             <select {...control} value={values.budget} onChange={set('budget')}>
@@ -243,18 +298,12 @@ export function BriefForm() {
             </select>
           )}
         </FormField>
-        <FormField
-          label="Tell us about your project"
-          name="message"
-          required
-          error={errors.message}
-          hint="What are you building, who is it for, and what does success look like?"
-          className="sm:col-span-2"
-        >
+        <FormField label="Tell us about your project" name="message" required error={errors.message} className="sm:col-span-2">
           {(control) => (
             <textarea
               {...control}
               rows={6}
+              placeholder="What are you building, who is it for, and what does success look like?"
               value={values.message}
               onChange={set('message')}
               onBlur={validateField('message')}
@@ -265,7 +314,7 @@ export function BriefForm() {
       </div>
 
       {/* Honeypot: hidden from people and assistive tech. Bots tend to fill every field. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+      <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
         <label>
           Leave this field empty
           <input type="text" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={set('website')} />
@@ -274,7 +323,11 @@ export function BriefForm() {
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-ink-muted">
-          By sending this you agree to our handling of your details as described in the Privacy Policy.
+          By sending this you agree to our handling of your details as described in the{' '}
+          <Link to="/privacy" className="font-medium text-brand hover:text-ink">
+            Privacy Policy
+          </Link>
+          .
         </p>
         <Button type="submit" size="lg" disabled={status === 'sending'} arrow>
           {status === 'sending' ? 'Sending…' : 'Send project brief'}

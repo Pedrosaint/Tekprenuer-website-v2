@@ -25,13 +25,13 @@ export function CookieBanner() {
           className="tone-band fixed inset-x-3 bottom-3 z-[90] rounded-xl border border-line p-5 sm:inset-x-auto sm:bottom-5 sm:left-5 sm:w-[26rem]"
         >
           <div className="flex items-start gap-3">
-            <HugeIcon icon={CookieIcon} size={22} className="mt-0.5 shrink-0 text-accent-ink" />
+            <HugeIcon icon={CookieIcon} size={22} className="mt-0.5 shrink-0 text-brand" />
             <div className="flex flex-col gap-1">
               <h2 className="font-sans text-base font-medium text-ink">Cookies on Tekprenuers</h2>
               <p className="text-sm leading-relaxed text-ink-muted">
                 We use analytics and advertising cookies only if you accept. Essential storage (your theme and this choice) is
                 always on. See our{' '}
-                <Link to="/cookies" className="font-medium text-ink underline underline-offset-4">
+                <Link to="/cookies" className="font-medium text-ink hover:text-brand">
                   Cookie Policy
                 </Link>
                 .

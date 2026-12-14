@@ -2,11 +2,11 @@ import type { ComponentProps } from 'react'
 import { cn } from '../../lib/cn'
 
 const sizes = {
-  display: 'text-display font-medium',
-  h1: 'text-h1 font-medium',
-  h2: 'text-h2 font-medium',
-  h3: 'text-h3 font-medium',
-  h4: 'text-lg font-medium',
+  display: 'text-display font-bold',
+  h1: 'text-h1 font-bold',
+  h2: 'text-h2 font-bold',
+  h3: 'text-h3 font-semibold',
+  h4: 'text-lg font-semibold',
 } as const
 
 interface HeadingProps extends ComponentProps<'h2'> {

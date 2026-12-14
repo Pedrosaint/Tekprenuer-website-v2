@@ -10,9 +10,10 @@ import { cn } from '../../lib/cn'
  * square chip carries an arrow that starts tilted and straightens on hover. No shadows, no gradients.
  */
 const variants = {
-  /** Context-aware: brand navy (sweeping to royal blue on hover) on light surfaces, orange on dark ones (see --cta tokens). */
+  /** Context-aware: brand blue (sweeping to navy on hover) on light surfaces, white on dark ones (see --cta tokens). */
   primary: 'border-cta bg-cta text-cta-ink before:bg-cta-sweep hover:text-surface',
-  accent: 'border-orange-400 bg-orange-400 text-navy-950 before:bg-white hover:text-navy-950',
+  /** A white button for self-coloured navy panels. */
+  accent: 'border-white bg-white text-navy-950 before:bg-royal-200 hover:text-navy-950',
   secondary: 'border-ink bg-transparent text-ink before:bg-ink hover:text-surface',
   ghost: 'border-transparent text-ink before:bg-ink/10',
 } as const

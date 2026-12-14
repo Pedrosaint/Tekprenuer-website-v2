@@ -11,7 +11,9 @@ export function RouteError() {
   const notFound = isRouteErrorResponse(error) && error.status === 404
 
   return (
-    <Section tone="band" eager className="flex min-h-screen items-center" aria-labelledby="route-error-title">
+    // Always navy, like every page's first band, so the transparent header reads over it.
+    <div data-theme="dark">
+    <Section tone="band" eager className="-mt-16 flex min-h-screen items-center pt-16 lg:-mt-20 lg:pt-20" aria-labelledby="route-error-title">
       <div className="flex w-full flex-col items-start gap-6 lg:w-1/2">
         <Logo />
         <Heading id="route-error-title" level={1} size="h1" className="text-ink">
@@ -30,5 +32,6 @@ export function RouteError() {
         </div>
       </div>
     </Section>
+    </div>
   )
 }

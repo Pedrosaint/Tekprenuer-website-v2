@@ -20,36 +20,28 @@ const photo = (file, extra = {}) => ({ file: `photos/${file}.jpg`, widths: [640,
 const jobs = {
   logo: { file: 'logo.png', widths: [320, 640] },
   'logo-white': { file: 'logo1.png', widths: [] },
-  ecolex: { file: 'ecolex.png', widths: [] },
+  qalox: { file: 'qalox.png', widths: [] },
   headerfy: { file: 'headerfy.png', widths: [] },
   weestore: { file: 'weestore.png', widths: [] },
   launchconnect: { file: 'Launchconnect.png', widths: [] },
   perch: { file: 'perch.png', widths: [] },
-  nuvile: { file: 'nuville.png', widths: [] },
   softtouch: { file: 'softtouch.png', widths: [320] },
   // Page-header photos (monochrome) and the About page photo (colour)
+  'hero-home': photo('hero-home'),
   'hero-about': photo('hero-about'),
   'hero-services': photo('hero-services'),
   'hero-work': photo('hero-work'),
   'hero-process': photo('hero-process'),
-  'hero-pricing': photo('hero-pricing'),
   'hero-insights': photo('hero-insights'),
   'hero-faq': photo('hero-faq'),
   'hero-contact': photo('hero-contact'),
   'hero-legal': photo('hero-legal'),
-  'hero-case': photo('hero-case'),
-  'hero-svc-ai': photo('hero-svc-ai'),
-  'hero-svc-web': photo('hero-svc-web'),
-  'hero-svc-uiux': photo('hero-svc-uiux'),
-  'hero-svc-software': photo('hero-svc-software'),
-  'hero-svc-branding': photo('hero-svc-branding'),
-  'hero-svc-pm': photo('hero-svc-pm'),
-  'hero-svc-ecommerce': photo('hero-svc-ecommerce'),
-  'hero-svc-marketing': photo('hero-svc-marketing'),
   'about-story': { file: 'photos/about-story.jpg', widths: [640, 1024], avif: 50, webp: 74 },
+  // Live product screenshot (colour) for the featured work block.
+  'qalox-shot': { file: 'photos/qalox-shot.png', widths: [640, 1024, 1600], avif: 50, webp: 74 },
 }
 // SVG logos are copied as-is.
-const svgs = { accessum: 'accessum-full-logo-white.svg', getelectric: 'getelectric.svg' }
+const svgs = { getelectric: 'getelectric.svg' }
 
 
 await rm(outDir, { recursive: true, force: true })
@@ -90,7 +82,7 @@ for (const [name, file] of Object.entries(svgs)) {
   const to = path.join(outDir, `${name}.svg`)
   const svg = await readFile(from, 'utf8')
   const vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/)
-  // Crop SVGs that sit inside a much larger empty canvas (e.g. the Accessum logo).
+  // Crop SVGs that sit inside a much larger empty canvas.
   if (vb && Number(vb[1]) === Number(vb[2])) {
     const scale = 4
     const { info } = await sharp(from, { density: 72 * scale }).trim({ threshold: 1 }).toBuffer({ resolveWithObject: true })

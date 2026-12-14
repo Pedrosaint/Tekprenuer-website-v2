@@ -21,11 +21,11 @@ export function Comparison() {
                     {row.pain}
                   </p>
                 </div>
-                <div className="hidden items-center px-2 text-accent-ink md:flex">
+                <div className="hidden items-center px-2 text-ink-muted md:flex">
                   <HugeIcon icon={ArrowRight01Icon} size={22} />
                 </div>
                 <div className="flex items-start gap-3 bg-royal-700/5 p-5 sm:p-6 dark:bg-royal-300/5">
-                  <span className="mt-1 inline-block size-2.5 shrink-0 rounded-sm bg-orange-400" aria-hidden="true" />
+                  <span className="mt-1 inline-block size-2.5 shrink-0 rounded-sm bg-brand" aria-hidden="true" />
                   <p className="font-medium text-ink">
                     <span className="sr-only">With Tekprenuers: </span>
                     {row.answer}

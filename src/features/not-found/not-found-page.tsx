@@ -1,4 +1,4 @@
-import { Button } from '../../components/ui/button'
+﻿import { Button } from '../../components/ui/button'
 import { Compass01Icon, Home01Icon, Mail01Icon } from '@hugeicons/core-free-icons'
 import { HugeIcon } from '../../components/ui/huge-icon'
 import { Heading } from '../../components/ui/heading'
@@ -9,10 +9,12 @@ import { SceneHost } from '../../components/three/scene-host'
 /** Branded 404. Also rendered by detail pages when a slug does not exist. */
 export function NotFoundContent() {
   return (
+    // Always navy, like every page's first band, so the transparent header reads over it.
+    <div data-theme="dark">
     <Section
       tone="band"
       eager
-      className="flex min-h-[70vh] items-center"
+      className="-mt-16 flex min-h-[70vh] items-center pt-16 lg:-mt-20 lg:pt-20"
       aria-labelledby="not-found-title"
       backdrop={
         <SceneHost
@@ -23,7 +25,7 @@ export function NotFoundContent() {
       }
     >
       <div className="flex w-full flex-col items-start gap-6 lg:w-3/5">
-        <p className="font-display text-7xl font-medium text-accent-ink sm:text-8xl" aria-hidden="true">
+        <p className="font-display text-7xl font-semibold text-brand sm:text-8xl" aria-hidden="true">
           404
         </p>
         <Heading id="not-found-title" level={1} size="h1" className="text-ink">
@@ -45,6 +47,7 @@ export function NotFoundContent() {
         </div>
       </div>
     </Section>
+    </div>
   )
 }
 

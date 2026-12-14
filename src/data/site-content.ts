@@ -34,8 +34,6 @@ export interface Service {
   icon: IconKey
   /** Verbatim card copy supplied by the client. */
   summary: string
-  /** Page-header photo (key into src/assets/images). */
-  heroImage: string
   /** REVIEW: everything below was written by the site team. */
   overview: string[]
   included: string[]
@@ -43,17 +41,6 @@ export interface Service {
   tech: string[]
   projectSlugs: string[]
   faqs: Faq[]
-}
-
-export interface CaseStudy {
-  client: string
-  /** Known facts only; everything else is a TODO(client) placeholder. */
-  problem: string
-  solution: string
-  stack: string[]
-  outcome: string
-  screenshots: string[]
-  liveUrl: string
 }
 
 export interface Project {
@@ -70,7 +57,6 @@ export interface Project {
   logoKind: 'raster' | 'svg'
   featured: boolean
   serviceSlugs: string[]
-  caseStudy: CaseStudy
 }
 
 export interface ProcessPhase {
@@ -201,14 +187,12 @@ export const trust = {
   clientCount: null as number | null,
 }
 
-/** Photo behind the header of each page (key into src/assets/images). Service pages use Service.heroImage. */
+/** Photo behind the header of each page (key into src/assets/images). */
 export const pageHeroImages: Record<string, string> = {
   '/about': 'hero-about',
   '/services': 'hero-services',
   '/work': 'hero-work',
-  '/work/:slug': 'hero-case',
   '/process': 'hero-process',
-  '/pricing': 'hero-pricing',
   '/insights': 'hero-insights',
   '/faq': 'hero-faq',
   '/contact': 'hero-contact',
@@ -258,7 +242,7 @@ export const about = {
 
 /** REVIEW: the client supplied these figures; confirm each before launch. */
 export const stats: Stat[] = [
-  { value: 50, suffix: '+', label: 'Projects Delivered' },
+  { value: 27, suffix: '+', label: 'Projects Delivered' },
   { value: 98, suffix: '%', label: 'Client Satisfaction' },
   { value: 5, suffix: '+', label: 'Years Experience' },
   { value: 24, suffix: '/7', label: 'Support Available', display: '24/7', note: 'Priority support for retained clients' },
@@ -272,7 +256,6 @@ export const services: Service[] = [
     slug: 'ai-powered-solutions',
     title: 'AI-Powered Solutions',
     icon: 'brain',
-    heroImage: 'hero-svc-ai',
     summary: 'Enhance customer engagement with intelligent, automated responses.',
     overview: [
       'We help businesses apply AI where it genuinely saves time or improves the customer experience, starting with the conversations and workflows your team repeats every day.',
@@ -304,7 +287,6 @@ export const services: Service[] = [
     slug: 'web-app-development',
     title: 'Web & App Development',
     icon: 'code',
-    heroImage: 'hero-svc-web',
     summary: 'Developing responsive websites and mobile apps that are fast, reliable, and user-friendly.',
     overview: [
       'From marketing websites to web platforms and mobile apps, we build products that load quickly, work on every screen and are simple for your customers to use.',
@@ -320,7 +302,7 @@ export const services: Service[] = [
     ],
     deliverables: ['Clickable prototype', 'Production-ready application', 'Admin access and training', 'Technical documentation', 'Launch checklist'],
     tech: ['React', 'TypeScript', 'Node.js', 'Tailwind CSS', 'React Native', 'PostgreSQL'],
-    projectSlugs: ['ecolex', 'launchconnect', 'perch', 'nuvile-group', 'softtouch'],
+    projectSlugs: ['qalox', 'launchconnect', 'perch', 'softtouch'],
     faqs: [
       { question: 'Do you build both the website and the mobile app?', answer: 'Yes. We can start with a web product and add mobile later, or build both together, depending on your audience and budget.' },
       { question: 'Can you improve an existing website or app?', answer: 'Yes. We can audit what you have, then redesign, optimise or extend it rather than starting over.' },
@@ -330,7 +312,6 @@ export const services: Service[] = [
     slug: 'ui-ux-design',
     title: 'UI/UX Design',
     icon: 'layout',
-    heroImage: 'hero-svc-uiux',
     summary: 'Designing intuitive and scalable user experiences that support efficiency, accuracy, and user satisfaction.',
     overview: [
       'Good design makes a product easy to understand and hard to get wrong. We map how your users think, then design flows and interfaces that support them.',
@@ -346,7 +327,7 @@ export const services: Service[] = [
     ],
     deliverables: ['Flows and wireframes', 'Interactive prototype', 'UI kit and design system', 'Annotated handoff files'],
     tech: ['Figma', 'Design tokens', 'Prototyping tools', 'Accessibility checks (WCAG)'],
-    projectSlugs: ['ecolex', 'headerfy', 'perch', 'softtouch'],
+    projectSlugs: ['qalox', 'headerfy', 'perch', 'softtouch'],
     faqs: [
       { question: 'Can you design something without building it?', answer: 'Yes. We can deliver designs and a handoff package for your own developers, or continue into development with us.' },
       { question: 'Do you test designs with real users?', answer: 'We recommend it. Even a small round of usability tests catches issues before they become expensive to fix.' },
@@ -356,7 +337,6 @@ export const services: Service[] = [
     slug: 'software-development',
     title: 'Software Development',
     icon: 'cpu',
-    heroImage: 'hero-svc-software',
     summary: 'Building robust software applications optimized for performance, security, and seamless user experience.',
     overview: [
       'We build custom software for the problems off-the-shelf tools do not solve: internal platforms, SaaS products, payment and access systems.',
@@ -372,7 +352,7 @@ export const services: Service[] = [
     ],
     deliverables: ['Architecture overview', 'Working software in iterative releases', 'Test suite and deployment pipeline', 'Documentation and handover'],
     tech: ['TypeScript', 'Node.js', 'PostgreSQL', 'REST & GraphQL', 'Docker', 'CI/CD'],
-    projectSlugs: ['ecolex', 'headerfy', 'launchconnect', 'accessum', 'get-electric'],
+    projectSlugs: ['qalox', 'headerfy', 'launchconnect', 'get-electric'],
     faqs: [
       { question: 'How do you keep software secure?', answer: 'We follow secure-by-default practices: least-privilege access, validated inputs, encrypted data in transit and regular dependency updates.' },
       { question: 'Will we own the code?', answer: 'Ownership and licensing terms are agreed in writing before work starts. Ask us for details when you request a quote.' },
@@ -382,7 +362,6 @@ export const services: Service[] = [
     slug: 'branding-design',
     title: 'Branding & Design',
     icon: 'palette',
-    heroImage: 'hero-svc-branding',
     summary: 'Building memorable identities with stunning visuals and cohesive brand strategies.',
     overview: [
       'Your brand is how people recognise and remember you. We shape identities that are distinctive, consistent and easy to apply across every channel.',
@@ -408,7 +387,6 @@ export const services: Service[] = [
     slug: 'project-management',
     title: 'Project Management',
     icon: 'clipboard',
-    heroImage: 'hero-svc-pm',
     // FIX (section 6): the original said "we offer 24/7 support", which contradicted the 9am–5pm office hours.
     summary: "Let's manage your websites & mobile apps projects, we offer priority 24/7 support for retained clients.",
     overview: [
@@ -435,7 +413,6 @@ export const services: Service[] = [
     slug: 'ecommerce-solutions',
     title: 'eCommerce Solutions',
     icon: 'cart',
-    heroImage: 'hero-svc-ecommerce',
     summary: 'Empowering businesses to sell online with custom-built platforms and optimized shopping experiences.',
     overview: [
       'We build online stores that make it easy to browse, trust and buy, with checkout and payment flows designed for the way your customers actually pay.',
@@ -461,7 +438,6 @@ export const services: Service[] = [
     slug: 'marketing-digital',
     title: 'Marketing & Digital',
     icon: 'megaphone',
-    heroImage: 'hero-svc-marketing',
     summary: 'Crafting impactful campaigns to connect with your audience and grow your brand online and offline.',
     overview: [
       'Great products still need to be found. We plan and run campaigns that connect your brand with the right audience, online and offline.',
@@ -488,29 +464,18 @@ export const services: Service[] = [
 /* ------------------------------------------------------------------ *
  * Portfolio (names, categories and summaries are verbatim, with the two FIXes applied)
  * ------------------------------------------------------------------ */
-const caseStudy = (client: string): CaseStudy => ({
-  client,
-  problem: todo(`${client}: the problem the client faced`),
-  solution: todo(`${client}: what we designed and built`),
-  stack: [todo(`${client}: technology stack`)],
-  outcome: todo(`${client}: measurable outcome (only figures the client has approved)`),
-  screenshots: [],
-  liveUrl: todo(`${client}: live URL`),
-})
-
 export const projects: Project[] = [
   {
-    slug: 'ecolex',
-    name: 'Ecolex', // FIX: was "Ecolec"
+    slug: 'qalox',
+    name: 'Qalox',
     category: 'EdTech Platform',
     sector: 'Education',
     summary: 'Comprehensive learning management system serving thousands of students.',
-    logo: 'ecolex',
+    logo: 'qalox',
     logoTone: 'dark',
     logoKind: 'raster',
     featured: true,
     serviceSlugs: ['web-app-development', 'software-development', 'ui-ux-design'],
-    caseStudy: caseStudy('Ecolex'),
   },
   {
     slug: 'headerfy',
@@ -523,7 +488,6 @@ export const projects: Project[] = [
     logoKind: 'raster',
     featured: false,
     serviceSlugs: ['software-development', 'ui-ux-design'],
-    caseStudy: caseStudy('Headerfy'),
   },
   {
     slug: 'weestore',
@@ -536,7 +500,6 @@ export const projects: Project[] = [
     logoKind: 'raster',
     featured: false,
     serviceSlugs: ['ecommerce-solutions', 'web-app-development'],
-    caseStudy: caseStudy('Weestore'),
   },
   {
     slug: 'launchconnect',
@@ -549,7 +512,6 @@ export const projects: Project[] = [
     logoKind: 'raster',
     featured: false,
     serviceSlugs: ['web-app-development', 'software-development'],
-    caseStudy: caseStudy('LaunchConnect'),
   },
   {
     slug: 'perch',
@@ -562,20 +524,6 @@ export const projects: Project[] = [
     logoKind: 'raster',
     featured: true,
     serviceSlugs: ['web-app-development', 'ui-ux-design'],
-    caseStudy: caseStudy('Perch'),
-  },
-  {
-    slug: 'accessum',
-    name: 'Accessum',
-    category: 'Gated Community Platform',
-    sector: 'Property & Community',
-    summary: 'All-in-one visitor access, security and resident protection.',
-    logo: 'accessum',
-    logoTone: 'light',
-    logoKind: 'svg',
-    featured: true,
-    serviceSlugs: ['software-development', 'web-app-development'],
-    caseStudy: caseStudy('Accessum'),
   },
   {
     slug: 'get-electric',
@@ -588,20 +536,6 @@ export const projects: Project[] = [
     logoKind: 'svg',
     featured: true,
     serviceSlugs: ['software-development', 'web-app-development'],
-    caseStudy: caseStudy('Get Electric'),
-  },
-  {
-    slug: 'nuvile-group',
-    name: 'Nuvile Group',
-    category: 'Property Consultancy Platform',
-    sector: 'Property & Community',
-    summary: 'Expert property consultancy you can trust.',
-    logo: 'nuvile',
-    logoTone: 'dark',
-    logoKind: 'raster',
-    featured: false,
-    serviceSlugs: ['web-app-development', 'ui-ux-design'],
-    caseStudy: caseStudy('Nuvile Group'),
   },
   {
     slug: 'softtouch',
@@ -614,7 +548,6 @@ export const projects: Project[] = [
     logoKind: 'raster',
     featured: false,
     serviceSlugs: ['web-app-development', 'ui-ux-design'],
-    caseStudy: caseStudy('SoftTouch'),
   },
 ]
 
@@ -785,9 +718,10 @@ export const faqs: (Faq & { preview: boolean })[] = [
   { question: 'How much does a project cost?', answer: 'Every project is scoped individually, so we do not publish fixed prices. Tell us about your goals and we will send a written quote after a short discovery call.', preview: true },
   { question: 'How long does a project take?', answer: 'It depends on scope. A focused first version often takes a few weeks, while larger platforms take longer. We will give an indicative timeline in your proposal.', preview: true },
   { question: 'What support do you offer after launch?', answer: site.support.policy, preview: true },
+  { question: 'Do I own the code and designs?', answer: 'Ownership and licensing terms are agreed in writing before work starts, so you know exactly what you own. Ask us for details when you request a quote.', preview: true },
   { question: 'Do you work with clients outside Lagos?', answer: 'Yes. We are remote-first, so we work with founders and businesses wherever they are.', preview: false },
   { question: 'What do you need from us to get started?', answer: 'A short description of what you want to achieve, who it is for, and any timeline or budget range you have in mind. Our project-brief form on the contact page covers all of this.', preview: false },
-  { question: 'Can you work with our existing website or app?', answer: 'Yes. We can audit, improve or extend what you already have rather than rebuilding from scratch.', preview: false },
+  { question: 'Can you work with our existing website or app?', answer: 'Yes. We can audit, improve or extend what you already have rather than rebuilding from scratch.', preview: true },
   { question: 'How do we get in touch?', answer: `Use the contact form, email ${site.contact.email}, or message us on WhatsApp at ${site.contact.phoneDisplay}.`, preview: false },
 ]
 
@@ -872,7 +806,6 @@ export const nav = [
   { label: 'Services', to: '/services' },
   { label: 'Work', to: '/work' },
   { label: 'Process', to: '/process' },
-  { label: 'Pricing', to: '/pricing' },
   { label: 'Contact', to: '/contact' },
 ]
 

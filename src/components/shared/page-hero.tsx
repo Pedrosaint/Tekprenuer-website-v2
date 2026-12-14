@@ -22,27 +22,28 @@ interface PageHeroProps {
   aside?: ReactNode
 }
 
-/** A monochrome photo under a solid layer of the band colour (pale in light mode, navy in dark mode): every page gets its own header image, no gradients. */
-function HeroPhoto({ name }: { name: string }) {
+/** A monochrome photo under a solid layer of the band colour: every page gets its own header image, no gradients. */
+export function HeroPhoto({ name, veil = 'bg-surface/70' }: { name: string; veil?: string }) {
   return (
     <div aria-hidden="true" className="absolute inset-0 -z-10">
       <Picture name={name} alt="" priority sizes="100vw" className="absolute inset-0 size-full object-cover" />
-      <div className="absolute inset-0 bg-surface/90 dark:bg-surface/70" />
+      <div className={`absolute inset-0 ${veil}`} />
     </div>
   )
 }
 
-/** Hero band used at the top of every inner page. Renders the page's single h1. */
+/** Hero band used at the top of every inner page: always navy (like the home and process heroes), whatever the page theme. Renders the page's single h1. */
 export function PageHero({ eyebrow, title, lead, crumbs, actions, aside }: PageHeroProps) {
   const { pathname } = useLocation()
   const image = heroImageFor(pathname)
 
   return (
+    <div data-theme="dark">
     <Section
       tone="band"
       spacing="md"
       eager
-      className="pt-14 pb-16 sm:pt-20 sm:pb-24"
+      className="-mt-16 pt-30 pb-16 sm:pt-36 sm:pb-24 lg:-mt-20 lg:pt-40"
       backdrop={image ? <HeroPhoto name={image} /> : undefined}
     >
       <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
@@ -81,5 +82,6 @@ export function PageHero({ eyebrow, title, lead, crumbs, actions, aside }: PageH
         {aside}
       </div>
     </Section>
+    </div>
   )
 }

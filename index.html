@@ -14,14 +14,12 @@
     <!-- Title, description, canonical, Open Graph, Twitter and JSON-LD are generated per route by plugins/seo-plugin.ts -->
     <!--seo-head-->
 
-    <!-- Apply the saved (or system) theme before first paint to avoid a flash. -->
+    <!-- Apply the saved theme before first paint to avoid a flash. First visits always start in light mode. -->
     <script>
       (function () {
         try {
           var theme = localStorage.getItem('tek-theme');
-          if (theme !== 'light' && theme !== 'dark') {
-            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-          }
+          if (theme !== 'light' && theme !== 'dark') theme = 'light';
           document.documentElement.setAttribute('data-theme', theme);
         } catch (e) {}
       })();

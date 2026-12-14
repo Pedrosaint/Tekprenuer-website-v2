@@ -223,7 +223,7 @@ function City({ onReady, onCompiled }: Pick<SceneProps, 'onReady'> & { onCompile
     <>
       <hemisphereLight args={['#dfe7ff', '#6f82da', 3.1]} />
       <directionalLight position={[4, 7, 4]} intensity={2.4} color="#ffffff" />
-      <pointLight position={[-5, 2, 4]} intensity={40} distance={16} color="#fb923c" />
+      <pointLight position={[-5, 2, 4]} intensity={40} distance={16} color="#8fb0ff" />
       <pointLight position={[4, 3, -4]} intensity={30} distance={14} color="#5a85f5" />
 
       <group ref={root}>
@@ -242,11 +242,11 @@ function City({ onReady, onCompiled }: Pick<SceneProps, 'onReady'> & { onCompile
         </mesh>
         <mesh ref={ring} position={[0, 0.1, 0]} rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[3.38, 0.028, 8, 96]} />
-          <meshStandardMaterial color="#f97316" emissive="#f97316" emissiveIntensity={1.5} toneMapped={false} />
+          <meshStandardMaterial color="#8fb0ff" emissive="#8fb0ff" emissiveIntensity={1.5} toneMapped={false} />
         </mesh>
         <mesh ref={satellite}>
           <sphereGeometry args={[0.08, 20, 20]} />
-          <meshStandardMaterial color="#fff2e0" emissive="#fdba74" emissiveIntensity={2.2} toneMapped={false} />
+          <meshStandardMaterial color="#eef3ff" emissive="#bcd0ff" emissiveIntensity={2.2} toneMapped={false} />
         </mesh>
 
         {/* Skyline */}
@@ -261,7 +261,7 @@ function City({ onReady, onCompiled }: Pick<SceneProps, 'onReady'> & { onCompile
         </mesh>
         <mesh ref={beacon} position={[0.05, 4.4, 0]}>
           <sphereGeometry args={[0.07, 16, 16]} />
-          <meshStandardMaterial color="#fff2e0" emissive="#fb923c" emissiveIntensity={4} toneMapped={false} />
+          <meshStandardMaterial color="#eef3ff" emissive="#8fb0ff" emissiveIntensity={4} toneMapped={false} />
         </mesh>
 
 
@@ -269,7 +269,7 @@ function City({ onReady, onCompiled }: Pick<SceneProps, 'onReady'> & { onCompile
           <bufferGeometry>
             <bufferAttribute attach="attributes-position" args={[sparkles, 3]} />
           </bufferGeometry>
-          <pointsMaterial color="#fdba74" size={0.045} sizeAttenuation transparent opacity={0.85} depthWrite={false} />
+          <pointsMaterial color="#bcd0ff" size={0.045} sizeAttenuation transparent opacity={0.85} depthWrite={false} />
         </points>
       </group>
     </>

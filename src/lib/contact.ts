@@ -37,7 +37,7 @@ export const validateBrief = (values: BriefValues): BriefErrors => {
   if (!values.email.trim()) errors.email = 'Please enter your email address.'
   else if (!EMAIL.test(values.email.trim())) errors.email = 'Enter a valid email, like name@company.com.'
   if (values.phone.trim() && !PHONE.test(values.phone.trim())) errors.phone = 'Enter a valid phone number, e.g. +234 801 234 5678.'
-  if (!values.service) errors.service = 'Please choose what you are interested in.'
+  if (!values.service) errors.service = 'Please pick at least one option.'
   if (values.message.trim().length < 20) errors.message = 'Tell us a little more (at least 20 characters).'
   return errors
 }

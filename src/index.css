@@ -1,7 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/outfit";
-@import "@fontsource/ubuntu/latin-500.css";
-@import "@fontsource/ubuntu/latin-700.css";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource/instrument-serif/400-italic.css";
 
 /* Dark mode is driven by <html data-theme="dark">, set before first paint (see index.html). */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
@@ -13,7 +13,8 @@
  * ------------------------------------------------------------------ */
 @theme {
   --font-sans: "Outfit Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Ubuntu", "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
 
   /* Brand: deep navy (#010A36 = 950) */
   --color-navy-50: #f1f4fc;
@@ -104,7 +105,7 @@
  * ------------------------------------------------------------------ */
 :root {
   --surface: #ffffff;
-  --surface-alt: #f8fafc;
+  --surface-alt: #eef1f7;
   --raised: #ffffff;
   --ink: #0b1230;
   --ink-muted: #475569;
@@ -114,7 +115,7 @@
   --cta-hover: #1237c4;
   --cta-sweep: #010a36;
   --cta-ink: #ffffff;
-  --accent-ink: #c2410c;
+  --accent-ink: #001e9a;
   --ring: #2f5ae0;
   color-scheme: light;
 }
@@ -127,26 +128,27 @@
   --ink-muted: #b4c0dc;
   --line: rgb(148 163 184 / 0.2);
   --brand: #8fb0ff;
-  --cta: #fb923c;
-  --cta-hover: #fdba74;
-  --cta-sweep: #f1f5f9;
+  --cta: #ffffff;
+  --cta-hover: #dbe4ff;
+  --cta-sweep: #8fb0ff;
   --cta-ink: #010a36;
-  --accent-ink: #fb923c;
-  --ring: #fdba74;
+  --accent-ink: #8fb0ff;
+  --ring: #8fb0ff;
   color-scheme: dark;
 }
 
 @layer components {
   /*
    * Banded sections (hero, stats, work, CTA, footer, page heroes, panels) follow the theme like everything else:
-   * a pale brand tint in light mode, deep navy in dark mode. In light mode only the surface tokens change, so the
-   * ink, line, button and accent tokens inside a band stay the light-theme ones.
+   * a quiet neutral in light mode (the brand colour stays in actions and accents, not washed over sections),
+   * deep navy in dark mode. In light mode only the surface tokens change, so the ink, line, button and accent
+   * tokens inside a band stay the light-theme ones.
    */
   .tone-band {
-    --surface: #f1f4fc;
-    --surface-alt: #e6ebf8;
+    --surface: #e9eefb;
+    --surface-alt: #dde6f8;
     --raised: #ffffff;
-    --line: #d3dbee;
+    --line: #cdd8ef;
     background-color: var(--surface);
     color: var(--ink);
   }
@@ -159,12 +161,12 @@
     --ink-muted: #c4cde3;
     --line: rgb(255 255 255 / 0.16);
     --brand: #8fb0ff;
-    --cta: #fb923c;
-    --cta-hover: #fdba74;
-    --cta-sweep: #f8fafc;
+    --cta: #ffffff;
+    --cta-hover: #dbe4ff;
+    --cta-sweep: #8fb0ff;
     --cta-ink: #010a36;
-    --accent-ink: #fb923c;
-    --ring: #fdba74;
+    --accent-ink: #8fb0ff;
+    --ring: #8fb0ff;
     color-scheme: dark;
   }
 }
@@ -202,7 +204,7 @@
   }
 
   ::selection {
-    background: #fb923c;
+    background: #8fb0ff;
     color: #010a36;
   }
 
@@ -266,15 +268,6 @@
 @keyframes ping-ring {
   0% { transform: scale(1); opacity: 0.6; }
   70%, 100% { transform: scale(1.55); opacity: 0; }
-}
-
-/* Quiet "waiting" pulse for placeholders (opacity only, so it stays on the compositor). */
-.placeholder-pulse {
-  animation: placeholder-pulse 2.4s ease-in-out infinite;
-}
-@keyframes placeholder-pulse {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
 }
 
 /* Skip rendering work for sections far below the fold (see <Section>). */

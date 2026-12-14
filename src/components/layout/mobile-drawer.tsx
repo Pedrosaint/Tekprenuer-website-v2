@@ -1,12 +1,11 @@
-import { AnimatePresence, m } from 'framer-motion'
-import { Calendar03Icon, Cancel01Icon } from '@hugeicons/core-free-icons'
+﻿import { AnimatePresence, m } from 'framer-motion'
+import { Cancel01Icon, Rocket01Icon } from '@hugeicons/core-free-icons'
 import { HugeIcon } from '../../components/ui/huge-icon'
 import { useEffect, useRef } from 'react'
 import type { RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { NavLink } from 'react-router-dom'
 import { nav } from '../../data/site-content'
-import { bookingTarget } from '../../lib/contact'
 import { cn } from '../../lib/cn'
 import { Button } from '../ui/button'
 import { Logo } from './logo'
@@ -24,7 +23,6 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
 /** Slide-in navigation for < lg screens: modal dialog with focus trap, Esc to close and scroll lock. */
 export function MobileDrawer({ open, onClose, returnFocusTo }: MobileDrawerProps) {
   const panel = useRef<HTMLDivElement>(null)
-  const booking = bookingTarget()
 
   useEffect(() => {
     if (!open) return
@@ -67,7 +65,7 @@ export function MobileDrawer({ open, onClose, returnFocusTo }: MobileDrawerProps
   return createPortal(
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-[70] xl:hidden">
+        <div className="fixed inset-0 z-70 xl:hidden">
           <m.div
             className="absolute inset-0 bg-navy-950/80"
             initial={{ opacity: 0 }}
@@ -117,7 +115,7 @@ export function MobileDrawer({ open, onClose, returnFocusTo }: MobileDrawerProps
                       onClick={onClose}
                       className={({ isActive }) =>
                         cn(
-                          'flex min-h-14 items-center justify-between border-b border-line font-display text-xl font-medium transition-colors',
+                          'flex min-h-14 items-center justify-between border-b border-line font-display text-xl font-semibold transition-colors',
                           isActive ? 'text-accent-ink' : 'text-ink hover:text-accent-ink',
                         )
                       }
@@ -130,14 +128,14 @@ export function MobileDrawer({ open, onClose, returnFocusTo }: MobileDrawerProps
             </nav>
 
             <Button
-              {...booking}
+              to="/contact#brief"
               onClick={onClose}
               size="lg"
               fullWidth
-              icon={<HugeIcon icon={Calendar03Icon} size={20} />}
+              icon={<HugeIcon icon={Rocket01Icon} size={20} />}
               className="mt-auto"
             >
-              Book a free consultation
+              Start a project today
             </Button>
           </m.div>
         </div>

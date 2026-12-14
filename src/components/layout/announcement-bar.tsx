@@ -16,11 +16,11 @@ export function AnnouncementBar() {
           {message}{' '}
           {href && cta && (
             isInternal ? (
-              <Link to={href} className="font-medium text-accent-ink underline underline-offset-4">
+              <Link to={href} className="font-medium text-accent-ink hover:text-ink">
                 {cta}
               </Link>
             ) : (
-              <a href={href} className="font-medium text-accent-ink underline underline-offset-4">
+              <a href={href} className="font-medium text-accent-ink hover:text-ink">
                 {cta}
               </a>
             )

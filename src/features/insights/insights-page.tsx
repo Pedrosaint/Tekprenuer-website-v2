@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import { NewsletterForm } from '../../components/shared/newsletter-form'
 import { PageHero } from '../../components/shared/page-hero'
 import { Button } from '../../components/ui/button'
@@ -28,8 +28,8 @@ export function Component() {
                   <time dateTime={post.date} className="text-sm text-ink-muted">
                     {formatDate(post.date)}
                   </time>
-                  <h2 className="font-display text-xl font-medium text-ink">
-                    <Link to={`/insights/${post.slug}`} className="hover:underline">
+                  <h2 className="font-display text-xl font-semibold text-ink">
+                    <Link to={`/insights/${post.slug}`} className="hover:text-brand">
                       {post.title}
                     </Link>
                   </h2>

@@ -23,8 +23,8 @@ export function Component() {
       <Section tone="light" aria-label={doc.title}>
         <div className="mx-auto lg:w-2/3">
         {!legalReviewed && (
-          <p className="mb-10 flex items-start gap-3 rounded-card border border-orange-400/50 bg-orange-400/10 p-4 text-sm text-ink">
-            <HugeIcon icon={InformationCircleIcon} size={18} className="mt-0.5 shrink-0 text-accent-ink" />
+          <p className="mb-10 flex items-start gap-3 rounded-card border border-line bg-surface-alt p-4 text-sm text-ink">
+            <HugeIcon icon={InformationCircleIcon} size={18} className="mt-0.5 shrink-0 text-brand" />
             <span>This is template text pending review by a qualified legal professional.</span>
           </p>
         )}

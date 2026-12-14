@@ -16,13 +16,15 @@ interface AccordionProps {
   allowMultiple?: boolean
   defaultOpen?: number | null
   className?: string
+  /** 'card': each item on its own raised card (default). 'rules': flat rows separated by horizontal rules, circled icons. */
+  variant?: 'card' | 'rules'
 }
 
 /**
  * Accessible accordion (WAI-ARIA pattern): each trigger is a button inside a heading with
  * aria-expanded / aria-controls, closed panels are `inert`, and Up/Down/Home/End move between triggers.
  */
-export function Accordion({ items, headingLevel = 3, allowMultiple = false, defaultOpen = 0, className }: AccordionProps) {
+export function Accordion({ items, headingLevel = 3, allowMultiple = false, defaultOpen = 0, className, variant = 'card' }: AccordionProps) {
   const baseId = useId()
   const listRef = useRef<HTMLDivElement>(null)
   const [open, setOpen] = useState<ReadonlySet<number>>(() => new Set(defaultOpen === null ? [] : [defaultOpen]))
@@ -51,8 +53,10 @@ export function Accordion({ items, headingLevel = 3, allowMultiple = false, defa
     triggers[target]?.focus()
   }
 
+  const rules = variant === 'rules'
+
   return (
-    <div ref={listRef} className={cn('flex flex-col gap-3', className)}>
+    <div ref={listRef} className={cn('flex flex-col', !rules && 'gap-3', className)}>
       {items.map((item, index) => {
         const expanded = open.has(index)
         const triggerId = `${baseId}-trigger-${index}`
@@ -61,11 +65,17 @@ export function Accordion({ items, headingLevel = 3, allowMultiple = false, defa
           <div
             key={item.question}
             className={cn(
-              'rounded-xl border bg-raised transition-colors duration-200',
-              expanded ? 'border-ink/50' : 'border-line',
+              rules
+                ? 'border-t border-line last:border-b'
+                : cn('rounded-xl border bg-raised transition-colors duration-200', expanded ? 'border-ink/50' : 'border-line'),
             )}
           >
-            <Heading className="font-sans text-base font-medium text-ink sm:text-lg">
+            <Heading
+              className={cn(
+                'text-ink',
+                rules ? 'font-display text-lg font-semibold sm:text-xl' : 'font-sans text-base font-medium sm:text-lg',
+              )}
+            >
               <button
                 id={triggerId}
                 type="button"
@@ -74,13 +84,21 @@ export function Accordion({ items, headingLevel = 3, allowMultiple = false, defa
                 aria-controls={panelId}
                 onClick={() => toggle(index)}
                 onKeyDown={onKeyDown}
-                className="flex min-h-14 w-full items-center justify-between gap-4 rounded-card px-5 py-4 text-left sm:px-6"
+                className={cn(
+                  'flex min-h-14 w-full items-center justify-between gap-4 text-left',
+                  rules ? 'py-5' : 'rounded-card px-5 py-4 sm:px-6',
+                )}
               >
                 <span>{item.question}</span>
-                <HugeIcon icon={Add01Icon}
-                  size={20}
-                  className={cn('shrink-0 text-brand transition-transform duration-300', expanded && 'rotate-45')}
-                />
+                <span
+                  className={cn(
+                    'shrink-0 text-brand transition-transform duration-300',
+                    expanded && 'rotate-45',
+                    rules && 'inline-flex size-9 items-center justify-center rounded-full border border-line',
+                  )}
+                >
+                  <HugeIcon icon={Add01Icon} size={20} />
+                </span>
               </button>
             </Heading>
             <div
@@ -94,7 +112,9 @@ export function Accordion({ items, headingLevel = 3, allowMultiple = false, defa
               )}
             >
               <div className="overflow-hidden">
-                <div className="px-5 pb-5 leading-relaxed text-ink-muted sm:px-6 sm:pb-6">{item.answer}</div>
+                <div className={cn('leading-relaxed text-ink-muted', rules ? 'pr-13 pb-6' : 'px-5 pb-5 sm:px-6 sm:pb-6')}>
+                  {item.answer}
+                </div>
               </div>
             </div>
           </div>

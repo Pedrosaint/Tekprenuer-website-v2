@@ -14,11 +14,11 @@
       162
     ]
   },
-  "ecolex": {
-    "width": 78,
-    "height": 45,
+  "qalox": {
+    "width": 732,
+    "height": 341,
     "widths": [
-      78
+      732
     ]
   },
   "headerfy": {
@@ -49,18 +49,20 @@
       33
     ]
   },
-  "nuvile": {
-    "width": 530,
-    "height": 393,
-    "widths": [
-      530
-    ]
-  },
   "softtouch": {
     "width": 648,
     "height": 526,
     "widths": [
       320
+    ]
+  },
+  "hero-home": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      640,
+      1024,
+      1600
     ]
   },
   "hero-about": {
@@ -93,15 +95,6 @@
   "hero-process": {
     "width": 1920,
     "height": 1280,
-    "widths": [
-      640,
-      1024,
-      1600
-    ]
-  },
-  "hero-pricing": {
-    "width": 1920,
-    "height": 1281,
     "widths": [
       640,
       1024,
@@ -144,87 +137,6 @@
       1600
     ]
   },
-  "hero-case": {
-    "width": 1920,
-    "height": 1368,
-    "widths": [
-      640,
-      1024,
-      1600
-    ]
-  },
-  "hero-svc-ai": {
-    "width": 1920,
-    "height": 1280,
-    "widths": [
-      640,
-      1024,
-      1600
-    ]
-  },
-  "hero-svc-web": {
-    "width": 1920,
-    "height": 1280,
-    "widths": [
-      640,
-      1024,
-      1600
-    ]
-  },
-  "hero-svc-uiux": {
-    "width": 1920,
-    "height": 2400,
-    "widths": [
-      640,
-      1024,
-      1600
-    ]
-  },
-  "hero-svc-software": {
-    "width": 1920,
-    "height": 1280,
-    "widths": [
-      640,
-      1024,
-      1600
-    ]
-  },
-  "hero-svc-branding": {
-    "width": 1920,
-    "height": 2400,
-    "widths": [
-      640,
-      1024,
-      1600
-    ]
-  },
-  "hero-svc-pm": {
-    "width": 1920,
-    "height": 1440,
-    "widths": [
-      640,
-      1024,
-      1600
-    ]
-  },
-  "hero-svc-ecommerce": {
-    "width": 1920,
-    "height": 1280,
-    "widths": [
-      640,
-      1024,
-      1600
-    ]
-  },
-  "hero-svc-marketing": {
-    "width": 1920,
-    "height": 1440,
-    "widths": [
-      640,
-      1024,
-      1600
-    ]
-  },
   "about-story": {
     "width": 1920,
     "height": 1280,
@@ -233,10 +145,14 @@
       1024
     ]
   },
-  "accessum": {
-    "width": 422,
-    "height": 96,
-    "widths": []
+  "qalox-shot": {
+    "width": 1600,
+    "height": 1100,
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
   },
   "getelectric": {
     "width": 153,

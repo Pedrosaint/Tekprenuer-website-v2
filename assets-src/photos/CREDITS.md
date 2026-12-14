@@ -4,21 +4,12 @@ All photos are from Unsplash (https://unsplash.com), downloaded at 1920px wide a
 (free for commercial use, no attribution required). Source photo IDs, for the record:
 
 - about-story
+- hero-home (Lekki-Ikoyi Link Bridge, Lagos — Unsplash photo 1696339058184-2e6d1da36ad3)
 - hero-about
-- hero-case
 - hero-contact
 - hero-faq
 - hero-insights
 - hero-legal
-- hero-pricing
 - hero-process
 - hero-services
-- hero-svc-ai
-- hero-svc-branding
-- hero-svc-ecommerce
-- hero-svc-marketing
-- hero-svc-pm
-- hero-svc-software
-- hero-svc-uiux
-- hero-svc-web
 - hero-work

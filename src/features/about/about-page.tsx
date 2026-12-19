@@ -18,7 +18,7 @@ const stats: { value: string; label: string }[] = [
   { value: 'Lagos', label: 'Remote-first, working with clients anywhere' },
 ]
 
-// Daniel and Jude are client-confirmed. TODO(client): the other two members (name, role, photo, LinkedIn).
+// Daniel, Jude and Chukwuemeka are client-confirmed. TODO(client): Chukwuemeka's photo, and the last member's details.
 // The dashed chips are deliberate placeholders; swap each as details arrive. No bio line, per the client.
 interface TeamSlot {
   name?: string
@@ -42,8 +42,14 @@ const teamSlots: TeamSlot[] = [
     linkedin: 'https://www.linkedin.com/in/nwaolisa-jude-010b78335/',
     exampleRole: 'Head of Engineering',
   },
+  {
+    name: 'Chukwuemeka Eze',
+    role: 'Head of Mobile Engineering & Customer Success',
+    photo: 'team-chukwuemeka',
+    linkedin: 'https://www.linkedin.com/in/chukwuemeka-eze-564a55219',
+    exampleRole: 'Head of Mobile Engineering',
+  },
   { exampleRole: 'Founder' },
-  { exampleRole: 'Lead Designer' },
 ]
 
 const chip = 'inline-flex w-fit rounded-md border border-dashed border-brand/50 px-2.5 py-1 text-sm text-brand'

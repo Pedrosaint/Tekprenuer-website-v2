@@ -39,6 +39,7 @@ const jobs = {
   // Team portraits (colour)
   'team-daniel': { file: 'photos/team-daniel.png', widths: [480, 768], avif: 50, webp: 74 },
   'team-jude': { file: 'photos/team-jude.png', widths: [480, 768], avif: 50, webp: 74 },
+  'team-chukwuemeka': { file: 'photos/team-chukwuemeka.png', widths: [480, 768], avif: 50, webp: 74 },
   'about-story': { file: 'photos/about-story.jpg', widths: [640, 1024], avif: 50, webp: 74 },
   // Live product screenshot (colour) for the featured work block.
   'qalox-shot': { file: 'photos/qalox-shot.png', widths: [640, 1024, 1600], avif: 50, webp: 74 },

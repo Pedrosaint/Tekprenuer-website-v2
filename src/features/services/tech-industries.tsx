@@ -12,8 +12,8 @@ const built: { label: string; icon: IconKey; project: string | null }[] = [
   { label: 'Utilities & payments', icon: 'utilities', project: 'get-electric' },
   { label: 'Education', icon: 'education', project: 'qalox' },
   { label: 'eCommerce & retail', icon: 'cart', project: 'weestore' },
-  // TODO(client): name a property/community project when there is one to show.
-  { label: 'Property & community', icon: 'property', project: null },
+  // Was "Property & community" with a placeholder; the client has no project there yet, so show a real one instead.
+  { label: 'SaaS & digital products', icon: 'cpu', project: 'headerfy' },
 ]
 
 const projectFor = (slug: string | null) => projects.find((item) => item.slug === slug)

@@ -24,6 +24,8 @@ const featuredResults = [
 ]
 const keyResults: Record<string, string> = {
   qalox: '1,300+ students onboarded',
+  // From kichoglobal.com's own stats strip.
+  kitcho: '100k+ orders delivered',
   headerfy: '40+ teams onboarded',
   weestore: '25+ stores launched',
   launchconnect: '120+ founders connected',

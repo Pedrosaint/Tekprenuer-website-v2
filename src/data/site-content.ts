@@ -302,7 +302,7 @@ export const services: Service[] = [
     ],
     deliverables: ['Clickable prototype', 'Production-ready application', 'Admin access and training', 'Technical documentation', 'Launch checklist'],
     tech: ['React', 'TypeScript', 'Node.js', 'Tailwind CSS', 'React Native', 'PostgreSQL'],
-    projectSlugs: ['qalox', 'launchconnect', 'perch', 'softtouch'],
+    projectSlugs: ['qalox', 'kitcho', 'launchconnect', 'perch', 'softtouch'],
     faqs: [
       { question: 'Do you build both the website and the mobile app?', answer: 'Yes. We can start with a web product and add mobile later, or build both together, depending on your audience and budget.' },
       { question: 'Can you improve an existing website or app?', answer: 'Yes. We can audit what you have, then redesign, optimise or extend it rather than starting over.' },
@@ -509,6 +509,18 @@ export const projects: Project[] = [
     serviceSlugs: ['software-development', 'ui-ux-design'],
   },
   {
+    slug: 'kitcho',
+    name: 'Kitcho',
+    category: 'Food Delivery App',
+    sector: 'Food & Delivery',
+    summary: 'Hyper-local food delivery connecting customers with verified local kitchens.',
+    logo: 'kitcho',
+    logoTone: 'dark',
+    logoKind: 'raster',
+    featured: false,
+    serviceSlugs: ['web-app-development', 'ui-ux-design'],
+  },
+  {
     slug: 'weestore',
     name: 'Weestore',
     category: 'eCommerce Platform',
@@ -575,7 +587,7 @@ export const industries = [
   { label: 'Education', icon: 'education' },
   { label: 'Healthcare & wellness', icon: 'healthcare' },
   { label: 'eCommerce & retail', icon: 'cart' },
-  { label: 'Property & community', icon: 'property' },
+  { label: 'SaaS & digital products', icon: 'cpu' },
   { label: 'Utilities & payments', icon: 'utilities' },
   { label: 'Startups & venture', icon: 'rocket' },
 ] satisfies { label: string; icon: IconKey }[]

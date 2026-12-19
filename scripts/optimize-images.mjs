@@ -22,6 +22,7 @@ const jobs = {
   'logo-white': { file: 'logo1.png', widths: [] },
   qalox: { file: 'qalox.png', widths: [] },
   headerfy: { file: 'headerfy.png', widths: [] },
+  kitcho: { file: 'kitcho.png', widths: [] },
   weestore: { file: 'weestore.png', widths: [] },
   launchconnect: { file: 'Launchconnect.png', widths: [] },
   perch: { file: 'perch.png', widths: [] },

@@ -14,7 +14,11 @@ interface CtaBandProps {
   lead?: string
 }
 
-/** Final conversion band: headline and direct phone / email / WhatsApp buttons, over a live 3D orbit scene. */
+/**
+ * Final conversion band: headline and direct phone / email / WhatsApp buttons next to a live 3D orbit scene.
+ * From `lg` the scene fills the right half behind the layout. Below that it gets its own zone above the copy
+ * (the copy is pushed down by the matching top padding), so the globe and the brand belt never sit under text.
+ */
 export function CtaBand({
   title = "Let's build something that grows your business",
   lead = 'Tell us what you are working on. We will reply with clear next steps, not a sales script.',
@@ -26,12 +30,16 @@ export function CtaBand({
       backdrop={
         <SceneHost
           variant="orbit"
-          fallback={<div className="h-full w-full"><OrbitFallback /></div>}
-          className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-full opacity-50 sm:w-3/5 sm:opacity-90 lg:w-1/2"
+          fallback={
+            <div className="absolute inset-0 flex justify-center">
+              <div className="aspect-square h-full lg:aspect-auto lg:w-full"><OrbitFallback /></div>
+            </div>
+          }
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-72 mask-[linear-gradient(to_bottom,#000_70%,transparent)] sm:h-80 lg:inset-x-auto lg:inset-y-0 lg:right-0 lg:h-auto lg:w-1/2 lg:opacity-90 lg:mask-none"
         />
       }
     >
-      <Reveal className="flex w-full flex-col gap-6 lg:w-3/5">
+      <Reveal className="flex w-full flex-col gap-6 pt-48 sm:pt-52 lg:w-3/5 lg:pt-0">
         <Heading id="cta-title" level={2} size="h1" className="text-ink">
           {title}
         </Heading>

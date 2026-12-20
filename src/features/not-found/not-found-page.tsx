@@ -19,12 +19,17 @@ export function NotFoundContent() {
       backdrop={
         <SceneHost
           variant="orbit"
-          fallback={<div className="h-full w-full"><OrbitFallback /></div>}
-          className="pointer-events-none absolute inset-0 -z-10 opacity-60"
+          fallback={
+            <div className="absolute inset-0 flex justify-center">
+              <div className="aspect-square h-full lg:aspect-auto lg:w-full"><OrbitFallback /></div>
+            </div>
+          }
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-80 mask-[linear-gradient(to_bottom,#000_70%,transparent)] lg:inset-x-auto lg:inset-y-0 lg:right-0 lg:h-auto lg:w-1/2 lg:opacity-70 lg:mask-none"
         />
       }
     >
-      <div className="flex w-full flex-col items-start gap-6 lg:w-3/5">
+      {/* Below lg the scene sits in its own zone above the copy (the top padding clears it); from lg it takes the right half, beside the copy. */}
+      <div className="flex w-full flex-col items-start gap-6 pt-60 lg:w-1/2 lg:pt-0">
         <p className="font-display text-7xl font-semibold text-brand sm:text-8xl" aria-hidden="true">
           404
         </p>

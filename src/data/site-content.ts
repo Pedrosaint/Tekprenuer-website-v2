@@ -20,7 +20,7 @@ export type IconKey =
   | 'brain' | 'code' | 'layout' | 'cpu' | 'palette' | 'clipboard' | 'cart' | 'megaphone'
   | 'rocket' | 'users' | 'package' | 'compass' | 'hammer' | 'trending-up'
   | 'lightbulb' | 'handshake' | 'award' | 'shield' | 'clock' | 'infinity'
-  | 'design' | 'development' | 'launch' | 'growth' | 'support' | 'message' | 'location'
+  | 'support' | 'message' | 'location'
   | 'education' | 'healthcare' | 'property' | 'utilities'
 
 export interface Faq {
@@ -63,7 +63,8 @@ export interface ProcessPhase {
   step: number
   slug: string
   title: string
-  icon: IconKey
+  /** Key into src/assets/images: the phase's illustration (source art in assets-src/photos/process-*.png). */
+  illustration: string
   summary: string
   happens: string[]
   youGet: string[]
@@ -606,7 +607,7 @@ export const process: ProcessPhase[] = [
     step: 1,
     slug: 'design',
     title: 'Design',
-    icon: 'design',
+    illustration: 'process-design',
     summary: 'We turn your idea into a clear plan and an interface your users will understand.',
     happens: [
       'Discovery call to understand your goals, audience and constraints',
@@ -621,7 +622,7 @@ export const process: ProcessPhase[] = [
     step: 2,
     slug: 'development',
     title: 'Development',
-    icon: 'development',
+    illustration: 'process-development',
     summary: 'We build in short iterations so you can see working software early and often.',
     happens: [
       'Architecture and environment setup',
@@ -636,7 +637,7 @@ export const process: ProcessPhase[] = [
     step: 3,
     slug: 'launch',
     title: 'Launch',
-    icon: 'launch',
+    illustration: 'process-launch',
     summary: 'We take your product live carefully and make sure your team is ready.',
     happens: [
       'Final review and launch checklist',
@@ -651,7 +652,7 @@ export const process: ProcessPhase[] = [
     step: 4,
     slug: 'growth',
     title: 'Growth',
-    icon: 'growth',
+    illustration: 'process-growth',
     summary: 'After launch we help you learn from real usage and keep improving.',
     happens: [
       'Monitoring, fixes and updates',

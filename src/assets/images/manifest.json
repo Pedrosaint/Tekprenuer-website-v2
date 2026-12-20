@@ -201,6 +201,38 @@
       480
     ]
   },
+  "process-design": {
+    "width": 860,
+    "height": 860,
+    "widths": [
+      384,
+      768
+    ]
+  },
+  "process-development": {
+    "width": 860,
+    "height": 860,
+    "widths": [
+      384,
+      768
+    ]
+  },
+  "process-launch": {
+    "width": 860,
+    "height": 860,
+    "widths": [
+      384,
+      768
+    ]
+  },
+  "process-growth": {
+    "width": 860,
+    "height": 860,
+    "widths": [
+      384,
+      768
+    ]
+  },
   "getelectric": {
     "width": 153,
     "height": 28,

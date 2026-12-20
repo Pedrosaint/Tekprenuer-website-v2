@@ -10,12 +10,17 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const srcDir = path.join(root, 'assets-src')
 const outDir = path.join(root, 'src/assets/images')
 
-// name -> { file, widths, trim?, gray?, avif?, webp? }
+// name -> { file, widths, trim?, gray?, erase?, crop?, opaque?, avif?, webp? }
 //  - empty widths = original size only; widths larger than the original are skipped
 //  - trim: crop the transparent margin so icons fill the box they are placed in
 //  - gray: convert to monochrome (page-header photos sit under a navy layer, so colour is wasted bytes)
 //  - erase: transparent rectangles [left, top, width, height] cut out of the source (removes stray artwork)
+//  - crop: one region [left, top, width, height] taken from the source before resizing (the original stays untouched)
+//  - opaque: flatten onto white and drop the alpha channel (artwork that is drawn on white anyway)
 const photo = (file, extra = {}) => ({ file: `photos/${file}.jpg`, widths: [640, 1024, 1600], gray: true, avif: 38, webp: 58, ...extra })
+// The four Process-page illustrations share one frame (a pale disc with two plus marks and two dots, content spanning
+// x 151-874, y 180-859 of the 1024px canvas). One square crop around it keeps those marks in the same place on every card.
+const phaseArt = (file) => ({ file: `photos/${file}.png`, widths: [384, 768], crop: [82, 90, 860, 860], opaque: true, avif: 62, webp: 84 })
 
 const jobs = {
   logo: { file: 'logo.png', widths: [320, 640] },
@@ -47,6 +52,11 @@ const jobs = {
   // Real UIs (TailAdmin free demo) for the bento card's browser + phone mockups.
   'ui-desktop': { file: 'photos/ui-desktop.png', widths: [480, 960], avif: 55, webp: 76 },
   'ui-mobile': { file: 'photos/ui-mobile.png', widths: [240, 480], avif: 55, webp: 76 },
+  // Process-page phase illustrations (flat artwork on white).
+  'process-design': phaseArt('process-design'),
+  'process-development': phaseArt('process-development'),
+  'process-launch': phaseArt('process-launch'),
+  'process-growth': phaseArt('process-growth'),
 }
 // SVG logos are copied as-is.
 const svgs = { getelectric: 'getelectric.svg' }
@@ -57,7 +67,7 @@ await mkdir(outDir, { recursive: true })
 const manifest = {}
 
 for (const [name, job] of Object.entries(jobs)) {
-  const { file, widths, trim = false, gray = false, erase = [], avif = 55, webp = 82 } = job
+  const { file, widths, trim = false, gray = false, erase = [], crop, opaque = false, avif = 55, webp = 82 } = job
   let source = path.join(srcDir, file)
   if (trim) source = await sharp(source).trim().toBuffer()
   if (erase.length > 0) {
@@ -69,6 +79,11 @@ for (const [name, job] of Object.entries(jobs)) {
     }))
     source = await sharp(source).ensureAlpha().composite(cuts).png().toBuffer()
   }
+  if (crop) {
+    const [left, top, width, height] = crop
+    source = await sharp(source).extract({ left, top, width, height }).png().toBuffer()
+  }
+  if (opaque) source = await sharp(source).flatten({ background: '#ffffff' }).png().toBuffer()
   const meta = await sharp(source).metadata()
   const w = meta.width
   const h = meta.height

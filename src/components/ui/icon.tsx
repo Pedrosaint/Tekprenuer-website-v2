@@ -1,7 +1,7 @@
 import {
-  AiBrain01Icon, Award01Icon, Book02Icon, Building03Icon, ElectricTower01Icon, Hospital01Icon, ChartIncreaseIcon, ChartUpIcon, Clock01Icon, CodeIcon, CodeSquareIcon, Compass01Icon,
+  AiBrain01Icon, Award01Icon, Book02Icon, Building03Icon, ElectricTower01Icon, Hospital01Icon, ChartUpIcon, Clock01Icon, CodeIcon, Compass01Icon,
   CpuIcon, CustomerSupportIcon, HammerIcon, HandshakeIcon, Idea01Icon, InfinityCircleIcon, Layout01Icon, Location01Icon,
-  Megaphone01Icon, Message01Icon, PackageIcon, PaintBoardIcon, PenTool03Icon, Rocket01Icon, Rocket02Icon, Shield01Icon,
+  Megaphone01Icon, Message01Icon, PackageIcon, PaintBoardIcon, Rocket01Icon, Shield01Icon,
   ShoppingCart01Icon, TaskDone01Icon, UserGroupIcon,
 } from '@hugeicons/core-free-icons'
 import type { IconSvgElement } from '@hugeicons/react'
@@ -29,10 +29,6 @@ const icons: Record<IconKey, IconSvgElement> = {
   shield: Shield01Icon,
   clock: Clock01Icon,
   infinity: InfinityCircleIcon,
-  design: PenTool03Icon,
-  development: CodeSquareIcon,
-  launch: Rocket02Icon,
-  growth: ChartIncreaseIcon,
   support: CustomerSupportIcon,
   message: Message01Icon,
   location: Location01Icon,

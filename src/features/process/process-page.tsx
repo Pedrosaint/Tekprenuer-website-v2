@@ -7,7 +7,7 @@ import { process, site } from '../../data/site-content'
 import { CtaBand } from '../../components/shared/cta-band'
 import { Badge } from '../../components/ui/badge'
 import { Heading } from '../../components/ui/heading'
-import { Icon } from '../../components/ui/icon'
+import { Picture } from '../../components/ui/picture'
 import { Reveal } from '../../components/ui/reveal'
 import { Section } from '../../components/ui/section'
 import { TiltCard } from '../../components/ui/tilt-card'
@@ -107,19 +107,27 @@ export function Component() {
                 <Reveal className="grid items-center gap-8 lg:grid-cols-2 lg:gap-24">
                   <div className={cn('flex justify-center', flip && 'lg:order-2')}>
                     <TiltCard className="rounded-panel" max={10}>
-                      <div className="relative flex size-64 items-center justify-center rounded-xl border border-line bg-surface-alt sm:size-72">
-                        <Icon name={phase.icon} size={120} className="text-brand" />
-                        <span className="absolute top-4 left-4 font-display text-4xl text-ink-muted">
-                          {String(phase.step).padStart(2, '0')}
-                        </span>
+                      {/* The artwork is drawn on white, so the card stays white in both themes. */}
+                      <div className="size-72 overflow-hidden rounded-xl border border-line bg-white sm:size-96">
+                        <Picture
+                          name={phase.illustration}
+                          alt=""
+                          sizes="(min-width: 640px) 24rem, 18rem"
+                          className="size-full object-cover"
+                        />
                       </div>
                     </TiltCard>
                   </div>
                   <div className={cn('flex flex-col gap-5', flip && 'lg:order-1')}>
-                    <Badge tone="accent" className="self-start">
-                      <HugeIcon icon={Clock01Icon} size={14} />
-                      {phase.timeline}
-                    </Badge>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <span aria-hidden="true" className="font-serif text-4xl text-brand italic">
+                        {String(phase.step).padStart(2, '0')}
+                      </span>
+                      <Badge tone="accent">
+                        <HugeIcon icon={Clock01Icon} size={14} />
+                        {phase.timeline}
+                      </Badge>
+                    </div>
                     <Heading level={2}>{phase.title}</Heading>
                     <p className="text-lead text-ink-muted">{phase.summary}</p>
                     <div className="grid gap-6 sm:grid-cols-2">

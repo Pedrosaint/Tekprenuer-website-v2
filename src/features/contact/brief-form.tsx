@@ -321,17 +321,20 @@ export function BriefForm() {
         </label>
       </div>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-ink-muted">
-          By sending this you agree to our handling of your details as described in the{' '}
-          <Link to="/privacy" className="font-medium text-brand hover:text-ink">
-            Privacy Policy
-          </Link>
-          .
-        </p>
-        <Button type="submit" size="lg" disabled={status === 'sending'} arrow>
-          {status === 'sending' ? 'Sending…' : 'Send project brief'}
-        </Button>
+      {/* Side by side only when the card itself is wide enough (a container query, because the card is narrow on desktop too); otherwise the button sits under the note. */}
+      <div className="@container">
+        <div className="flex flex-col gap-4 @lg:flex-row @lg:items-center @lg:justify-between">
+          <p className="text-sm text-ink-muted">
+            By sending this you agree to our handling of your details as described in the{' '}
+            <Link to="/privacy" className="font-medium text-brand hover:text-ink">
+              Privacy Policy
+            </Link>
+            .
+          </p>
+          <Button type="submit" size="lg" disabled={status === 'sending'} arrow>
+            {status === 'sending' ? 'Sending…' : 'Send project brief'}
+          </Button>
+        </div>
       </div>
     </form>
   )

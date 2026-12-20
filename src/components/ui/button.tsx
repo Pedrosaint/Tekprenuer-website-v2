@@ -6,8 +6,8 @@ import { cn } from '../../lib/cn'
 
 /**
  * Buttons are rectangles with an 8px radius and a 2px border. On hover a solid colour sweeps in from the
- * left (a pseudo-element, so it stays on the compositor) and the label flips colour. With `arrow`, a small
- * square chip carries an arrow that starts tilted and straightens on hover. No shadows, no gradients.
+ * left (a pseudo-element, so it stays on the compositor) and the label flips colour. With `arrow`, a solid
+ * round chip carries an arrow that starts tilted and straightens on hover. No shadows, no gradients.
  */
 const variants = {
   /** Context-aware: brand blue (sweeping to navy on hover) on light surfaces, white on dark ones (see --cta tokens). */
@@ -18,10 +18,26 @@ const variants = {
   ghost: 'border-transparent text-ink before:bg-ink/10',
 } as const
 
+/** The arrow chip is the button's inverse: a solid disc in the button's text colour with the arrow in its fill colour. */
+const chips = {
+  primary: 'bg-cta-ink text-cta',
+  accent: 'bg-navy-950 text-white',
+  // The secondary sweep fills the whole button with ink on hover, so its chip flips to stay visible.
+  secondary: 'bg-ink text-surface group-hover:bg-surface group-hover:text-ink',
+  ghost: 'bg-ink text-surface',
+} as const
+
 const sizes = {
   sm: 'min-h-11 gap-2 px-4 text-sm',
   md: 'min-h-12 gap-2.5 px-5 text-base',
   lg: 'min-h-14 gap-3 px-6 text-base',
+} as const
+
+/** Right padding that leaves the 32px chip the same distance from the top, bottom and right edge (half of height minus chip). */
+const arrowPadding = {
+  sm: 'pr-1.5',
+  md: 'pr-2',
+  lg: 'pr-3',
 } as const
 
 interface BaseProps {
@@ -45,12 +61,13 @@ export function Button(props: ButtonProps) {
   const { variant = 'primary', size = 'md', arrow = false, icon, fullWidth = false, className, children, ...rest } = props
 
   const classes = cn(
-    'group relative isolate inline-flex items-center justify-center overflow-hidden rounded-xl border font-medium whitespace-nowrap',
+    // shrink-0: overflow-hidden lets a flex item shrink below its content, which squashed the label and the arrow chip beside wrapping text.
+    'group relative isolate inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl border font-medium whitespace-nowrap',
     'transition-colors duration-300 active:translate-y-px disabled:pointer-events-none disabled:opacity-60',
     'before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:transition-transform before:duration-300 before:ease-out hover:before:scale-x-100',
     variants[variant],
     sizes[size],
-    arrow && 'pr-2',
+    arrow && arrowPadding[size],
     fullWidth && 'w-full',
     className,
   )
@@ -60,7 +77,7 @@ export function Button(props: ButtonProps) {
       {icon}
       <span>{children}</span>
       {arrow && (
-        <span aria-hidden="true" className="inline-flex size-8 items-center justify-center rounded-lg bg-current/15">
+        <span aria-hidden="true" className={cn('inline-flex size-8 shrink-0 items-center justify-center rounded-full transition-colors duration-300', chips[variant])}>
           <HugeIcon icon={ArrowRight02Icon} size={18} className="-rotate-45 transition-transform duration-300 group-hover:rotate-0" />
         </span>
       )}

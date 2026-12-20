@@ -1,11 +1,13 @@
+import { ArrowRight01Icon, SquareLock02Icon } from '@hugeicons/core-free-icons'
 import { AnimatePresence, LazyMotion, m } from 'framer-motion'
 import { Suspense } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { projects, site } from '../../data/site-content'
 import type { Project } from '../../data/site-content'
 import { LogoTile } from '../../components/shared/project-card'
 import { Button } from '../../components/ui/button'
 import { Heading } from '../../components/ui/heading'
+import { HugeIcon } from '../../components/ui/huge-icon'
 import { Picture } from '../../components/ui/picture'
 import { Reveal } from '../../components/ui/reveal'
 import { Section } from '../../components/ui/section'
@@ -167,13 +169,38 @@ export function Component() {
                 </m.li>
               ))}
             </AnimatePresence>
+            {active === 'All' && (
+              <m.li layout transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}>
+                {/* The rest of the 27+ delivered projects are under NDA: same card anatomy as the
+                    others, but navy, so the grid itself says "8 shown, the rest locked". */}
+                <div data-theme="dark" className="tone-band flex h-full flex-col gap-4 rounded-xl border border-line p-5">
+                  <div className="flex h-40 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-line">
+                    <p className="font-display text-5xl font-bold text-ink">{27 - projects.length}+</p>
+                    <p className="font-serif text-xl text-brand italic">more projects</p>
+                  </div>
+                  <div className="flex flex-1 flex-col items-start gap-2 px-1 pb-1">
+                    <p className="flex items-center gap-1.5 text-xs font-medium tracking-[0.18em] text-brand uppercase">
+                      <HugeIcon icon={SquareLock02Icon} size={14} />
+                      Under NDA
+                    </p>
+                    <h3 className="font-display text-xl font-semibold text-ink">The work we can't show</h3>
+                    <p className="flex-1 text-ink-muted">
+                      Confidentiality agreements cover most of the 27+ projects we have delivered, so only a
+                      selection appears here.
+                    </p>
+                    <Link
+                      to="/contact#brief"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface-alt px-2.5 py-1 text-sm font-medium text-ink transition-colors hover:border-ink"
+                    >
+                      Ask about relevant work
+                      <HugeIcon icon={ArrowRight01Icon} size={16} />
+                    </Link>
+                  </div>
+                </div>
+              </m.li>
+            )}
           </m.ul>
         </div>
-
-        <p className="mt-8 max-w-2xl text-ink-muted">
-          This is a selection of the work we can share publicly. Many of the 27+ projects we have
-          delivered are covered by client confidentiality agreements, so we cannot show them here.
-        </p>
 
         {/* Final nudge: always navy, like the panel on the services page. */}
         <Reveal className="mt-14">

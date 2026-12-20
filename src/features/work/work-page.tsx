@@ -170,6 +170,11 @@ export function Component() {
           </m.ul>
         </div>
 
+        <p className="mt-8 max-w-2xl text-ink-muted">
+          This is a selection of the work we can share publicly. Many of the 27+ projects we have
+          delivered are covered by client confidentiality agreements, so we cannot show them here.
+        </p>
+
         {/* Final nudge: always navy, like the panel on the services page. */}
         <Reveal className="mt-14">
           <div data-theme="dark" className="tone-band rounded-2xl border border-line p-8 sm:p-10">

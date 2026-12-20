@@ -8,6 +8,7 @@ import { openCookieSettings } from '../../lib/consent'
 import { NewsletterForm } from '../shared/newsletter-form'
 import { SocialLinks } from '../shared/social-links'
 import { Container } from '../ui/container'
+import { Picture } from '../ui/picture'
 import { Logo } from './logo'
 
 const sitemap = [
@@ -25,7 +26,12 @@ const linkClass = 'inline-flex min-h-8 items-center text-ink-muted transition-co
 
 export function Footer() {
   return (
-    <footer className="tone-band border-t border-line pt-16 pb-8">
+    <footer className="tone-band relative isolate overflow-hidden border-t border-line pt-16 pb-8">
+      {/* A photo under a heavy veil of the band colour, like the page heroes: the veil keeps the small links readable. */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10">
+        <Picture name="hero-home" alt="" sizes="100vw" className="absolute inset-0 size-full object-cover" />
+        <div className="absolute inset-0 bg-surface/90" />
+      </div>
       <Container className="flex flex-col gap-12">
         {/* On phones the two link lists share a row, so the footer is half as long to scroll. */}
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-12 lg:grid-cols-[1.3fr_0.7fr_1fr_1.1fr]">

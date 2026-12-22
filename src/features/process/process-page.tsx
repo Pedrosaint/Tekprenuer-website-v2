@@ -29,7 +29,8 @@ function Checklist({ title, items }: { title: string; items: readonly string[] }
       </Heading>
       <ul className="flex flex-col gap-2.5">
         {items.map((entry) => (
-          <li key={entry} className="flex items-start gap-3 text-ink-muted">
+          // wrap-anywhere lets a long word ("documentation") break on a narrow screen with enlarged text instead of poking out of the list.
+          <li key={entry} className="flex items-start gap-3 text-ink-muted wrap-anywhere">
             <span className="mt-1 inline-flex size-5 shrink-0 items-center justify-center rounded-md bg-brand/10 text-brand">
               <HugeIcon icon={Tick02Icon} size={12} strokeWidth={3} />
             </span>
@@ -104,15 +105,19 @@ export function Component() {
             const flip = index % 2 === 1
             return (
               <li key={phase.slug} className="relative">
-                <Reveal className="grid items-center gap-8 lg:grid-cols-2 lg:gap-24">
+                {/* grid-cols-1 is a minmax(0, 1fr) track: without it the track grows to fit the widest unbreakable word (Development at 200% text) and drags the card and copy past the screen. */}
+                <Reveal className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-24">
                   <div className={cn('flex justify-center', flip && 'lg:order-2')}>
-                    <TiltCard className="rounded-panel" max={10}>
+                    {/* Capped, not fixed, so the card shrinks with its column instead of overflowing it when text is enlarged. */}
+                    <TiltCard className="w-full max-w-72 rounded-panel sm:max-w-96" max={10}>
                       {/* The artwork is drawn on white, so the card stays white in both themes. */}
-                      <div className="size-72 overflow-hidden rounded-xl border border-line bg-white sm:size-96">
+                      <div className="aspect-square w-full overflow-hidden rounded-xl border border-line bg-white">
+                        {/* The first card can be the largest thing in view on a tall desktop screen, so it must not wait to be lazy-loaded. */}
                         <Picture
                           name={phase.illustration}
                           alt=""
-                          sizes="(min-width: 640px) 24rem, 18rem"
+                          sizes="(min-width: 40rem) 24rem, min(18rem, calc(100vw - 2rem))"
+                          priority={index === 0}
                           className="size-full object-cover"
                         />
                       </div>
@@ -128,9 +133,11 @@ export function Component() {
                         {phase.timeline}
                       </Badge>
                     </div>
-                    <Heading level={2}>{phase.title}</Heading>
+                    <Heading level={2} className="wrap-break-word">
+                      {phase.title}
+                    </Heading>
                     <p className="text-lead text-ink-muted">{phase.summary}</p>
-                    <div className="grid gap-6 sm:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                       <Checklist title="What happens" items={phase.happens} />
                       <Checklist title="What you get" items={phase.youGet} />
                     </div>

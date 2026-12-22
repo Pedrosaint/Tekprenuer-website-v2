@@ -101,10 +101,14 @@ export function seoPlugin(): Plugin {
       const EMPTY_ROOT = '<div id="root"></div>'
       if (!template.includes(EMPTY_ROOT)) throw new Error('seo-plugin: empty #root not found in dist/index.html')
 
-      /** Preload for a page's header photo (the LCP element on inner pages), matching <Picture>'s AVIF srcset. */
-      const photoPreload = (route: string): string[] => {
+      /**
+       * Preload for a page's header photo (the LCP element on inner pages), matching <Picture>'s AVIF srcset.
+       * Only when the prerendered page really uses that photo: several pages have their own photo-less header, and a
+       * high-priority preload of an image that is never drawn just competes with what is.
+       */
+      const photoPreload = (route: string, body: string): string[] => {
         const key = heroImageFor(route)
-        if (!key) return []
+        if (!key || !body.includes(`assets/${key}-`)) return []
         // Files are named `<key>-<width>-<hash>.avif`; parse the width that follows the key.
         const prefix = `${key}-`
         const candidates = assets
@@ -117,10 +121,11 @@ export function seoPlugin(): Plugin {
         return [`    <link rel="preload" as="image" type="image/avif" imagesrcset="${srcset}" imagesizes="100vw" fetchpriority="high" />`]
       }
 
-      const page = async (route: string, head: string, preloads: string[] = []): Promise<string> => {
+      const page = async (route: string, head: string, preloads: string[] = [], withPhoto = false): Promise<string> => {
         const body = await render(route)
+        const lines = withPhoto ? [...preloads, ...photoPreload(route, body)] : preloads
         return template
-          .replace(pattern, () => [...preloads, block(head)].join('\n'))
+          .replace(pattern, () => [...lines, block(head)].join('\n'))
           .replace(EMPTY_ROOT, () => `<div id="root">${body}</div>`)
       }
 
@@ -131,7 +136,7 @@ export function seoPlugin(): Plugin {
         if (meta.path === '/') continue
         const dir = path.join(outDir, meta.path)
         await mkdir(dir, { recursive: true })
-        await writeFile(path.join(dir, 'index.html'), await page(meta.path, renderHead(meta), [...fontPreloads, ...photoPreload(meta.path)]))
+        await writeFile(path.join(dir, 'index.html'), await page(meta.path, renderHead(meta), fontPreloads, true))
       }
       await writeFile(path.join(outDir, '404.html'), await page('/page-not-found', renderHead(notFoundMeta), fontPreloads))
       await cleanup()

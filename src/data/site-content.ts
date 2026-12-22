@@ -631,7 +631,7 @@ export const process: ProcessPhase[] = [
       'Testing across devices, performance and security checks',
     ],
     youGet: ['Working product in staging', 'Regular progress demos', 'Test results', 'Technical documentation'],
-    timeline: 'Indicative: 2–6 weeks, depending on scope',
+    timeline: 'Indicative: 2–6 weeks',
   },
   {
     step: 3,

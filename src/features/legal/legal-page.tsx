@@ -10,7 +10,10 @@ import { NotFoundContent } from '../not-found/not-found-page'
 /** Privacy, Terms and Cookies. One template, three routes. */
 export function Component() {
   const { pathname } = useLocation()
-  const doc = legalDocs.find((item) => `/${item.slug}` === pathname)
+  // The static file lives at privacy/index.html, so hosts serve (and visitors bookmark) /privacy/ as often as /privacy.
+  // The router matches both; compare without the trailing slash, like findRouteMeta and heroImageFor do.
+  const clean = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname
+  const doc = legalDocs.find((item) => `/${item.slug}` === clean)
   if (!doc) return <NotFoundContent />
 
   return (

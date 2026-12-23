@@ -36,7 +36,7 @@ adding a service or a project there creates its page, its SEO tags and its sitem
 src/data/site-content.ts      single content source
 src/lib/                      seo (pure), consent, theme, contact form logic, placeholder helpers
 src/components/ui/            Button, Container, Section, Heading, Card, Badge, Accordion, Picture, Reveal, TiltCard, CountUp, Magnetic
-src/components/layout/        Header, MobileDrawer, Footer, ScrollProgress, BackToTop, CookieBanner, WhatsAppWidget
+src/components/layout/        Header, MobileDrawer, Footer, BackToTop, CookieBanner, WhatsAppWidget
 src/components/shared/        PageHero, CtaBand, ServiceCard, ProjectCard, Comparison, Testimonials, TechOrbit, …
 src/components/three/         lazy WebGL scenes (city, orbit) + capability checks
 src/features/<page>/          one folder per route

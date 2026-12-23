@@ -7,7 +7,6 @@ import { BackToTop } from './back-to-top'
 import { CookieBanner } from './cookie-banner'
 import { Footer } from './footer'
 import { Header } from './header'
-import { ScrollProgress } from './scroll-progress'
 import { WhatsAppWidget } from './whatsapp-widget'
 
 /** Site shell: landmarks, skip link, route transitions, focus and scroll management. */
@@ -44,7 +43,6 @@ export function Layout() {
       >
         Skip to content
       </a>
-      <ScrollProgress />
       <AnnouncementBar />
       <Header />
       <main id="main" ref={main} tabIndex={-1} className="outline-none">

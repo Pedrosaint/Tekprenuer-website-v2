@@ -18,8 +18,8 @@ const stats: { value: string; label: string }[] = [
   { value: 'Lagos', label: 'Remote-first, working with clients anywhere' },
 ]
 
-// Daniel, Jude and Chukwuemeka are client-confirmed. TODO(client): Chukwuemeka's photo, and the last member's details.
-// The dashed chips are deliberate placeholders; swap each as details arrive. No bio line, per the client.
+// All four members are client-confirmed. TODO(client): Chamberlain's LinkedIn URL.
+// A slot with no `linkedin` shows a dashed placeholder icon until it is added. No bio line, per the client.
 interface TeamSlot {
   name?: string
   role?: string
@@ -49,12 +49,17 @@ const teamSlots: TeamSlot[] = [
     linkedin: 'https://www.linkedin.com/in/chukwuemeka-eze-564a55219',
     exampleRole: 'Head of Mobile Engineering',
   },
-  { exampleRole: 'Founder' },
+  {
+    name: 'Chamberlain Ezigbo',
+    role: 'Chief Technology Officer (CTO)',
+    photo: 'team-chamberlain',
+    exampleRole: 'CTO',
+  },
 ]
 
 const chip = 'inline-flex w-fit rounded-md border border-dashed border-brand/50 px-2.5 py-1 text-sm text-brand'
 
-/** About page from the design: light editorial hero with stats, story with photo, placeholder team, principles and the problem/answer table. */
+/** About page from the design: light editorial hero with stats, story with photo, team, principles and the problem/answer table. */
 export function Component() {
   return (
     <>

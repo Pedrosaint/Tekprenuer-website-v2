@@ -153,8 +153,8 @@
     ]
   },
   "team-jude": {
-    "width": 1056,
-    "height": 1489,
+    "width": 832,
+    "height": 1173,
     "widths": [
       480,
       768
@@ -163,6 +163,14 @@
   "team-chukwuemeka": {
     "width": 1254,
     "height": 1254,
+    "widths": [
+      480,
+      768
+    ]
+  },
+  "team-chamberlain": {
+    "width": 810,
+    "height": 1080,
     "widths": [
       480,
       768
